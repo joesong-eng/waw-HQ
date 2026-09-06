@@ -137,7 +137,7 @@ cmd_deploy() {
 
     case "${type}" in
         laravel)
-            local deploy_cmd="cd ${path} && git pull origin main && pnpm install && pnpm build && php artisan migrate --force && php artisan view:clear && php artisan config:cache && php artisan cache:clear"
+            local deploy_cmd="cd ${path} && git pull origin main && if [ -f package.json ]; then pnpm install && pnpm build; fi && php artisan migrate --force && php artisan view:clear && php artisan config:cache && php artisan cache:clear"
             if [ "${service}" != "none" ]; then
                 deploy_cmd="${deploy_cmd} && sudo systemctl restart ${service}"
             fi
