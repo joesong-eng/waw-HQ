@@ -87,9 +87,9 @@
 ### 3.3 派工與回報文件特別規範（「工單豁免」最高優先）
 - **全面豁免 Token 節約限制**：對 `.taskflow/**/inbox/*.md`（工單）與 `.taskflow/**/outbox/*.md`（回報），**必須整檔完整讀取（使用 `cat` 或完整讀取）**，嚴禁使用 `read_before`/`read_after` 切片或只讀 20~50 行，以防漏掉驗收指標、邊界條件與代碼細節。
 - **長工單走實體檔案**：所有 Agent 任務一律以完整目標檔 `.taskflow/<agent>/inbox/` 交付，長工單一律以 `--file` 派發防 Shell 截斷。
-- **雙軌容錯通知機制**：
+- **純單軌事件驅動機制**：
   - **信箱持久化**：所有工單與回報以實體 Markdown 檔存於 `.taskflow/<agent>/inbox/` 與 `outbox/`，這是系統唯一的狀態真相來源（SSOT）。
-  - **Redis 事件秒級喚醒**：在 VPS 環境中，交卷工具 `waw-report` 或派工工具 `waw task` 會自動發送 Redis 事件通知常駐的 `taskflow-receiver.service`，秒級喚醒目標 Session。若 Redis 離線，系統安全降級為信箱輪詢，絕不丟失任務。
+  - **Redis 事件秒級喚醒**：在 VPS 環境中，交卷工具 `waw-report` 或派工工具 `waw task` 會自動發送 Redis 事件通知常駐的 `taskflow-receiver.service`，秒級喚醒目標 Session。100% 依賴 Redis Pub/Sub 事件即時喚醒，堅決不使用輪詢！
 - **標準交卷工具**：完工後一律執行 `waw-report <報告檔.md>`（或調用 Skill `waw-report`，Nana 可用 `nana report <檔案>`）標準交卷，禁止私自 cat 進 outbox 了事。
 
 ### 3.4 CLI 原生命令 Token 節約鐵律（exec_command 執行最高準則）
