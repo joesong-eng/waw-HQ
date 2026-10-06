@@ -103,15 +103,38 @@ HELP
 
 cmd_status() {
     echo "================================================================================"
-    echo " 📊 WaW Agent 任務流與信箱即時狀態 (.taskflow)"
+    echo " 📊 WaW 體系任務流與信箱即時狀態 (.taskflow)"
     echo "================================================================================"
+    local hq_agents=("hq")
     local project_agents=("owner" "member" "infra" "alliance" "ihub" "signalhub" "fio" "coli")
-    local support_agents=("hq" "shannie" "nana")
+    local support_agents=("nana" "shannie")
     
-    printf "%-12s | %-12s | %-6s | %-6s | %s\n" "模組" "Agent" "Inbox" "Outbox" "最新回報"
+    printf "%-12s | %-12s | %-6s | %-6s | %s\n" "模組/代號" "Agent" "Inbox" "Outbox" "最新回報"
     echo "-------------+--------+--------+------------------------------------------------"
     
-    echo " 📦 專案工程 Agent"
+    echo " 🎖️ 指揮中樞 (Command Center)"
+    for agent in "${hq_agents[@]}"; do
+        local display_name=$(module_to_display_name "${agent}")
+        local in_count=0
+        local out_count=0
+        if [ -d "${TASKFLOW_DIR}/${agent}/inbox" ]; then
+            in_count=$(find "${TASKFLOW_DIR}/${agent}/inbox" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
+        fi
+        if [ -d "${TASKFLOW_DIR}/${agent}/outbox" ]; then
+            out_count=$(find "${TASKFLOW_DIR}/${agent}/outbox" -name "*.md" 2>/dev/null | wc -l | tr -d ' ')
+        fi
+        local latest_str="-"
+        if [ "${out_count}" -gt 0 ]; then
+            local latest_out=$(ls -t "${TASKFLOW_DIR}/${agent}/outbox"/*.md 2>/dev/null | head -n 1)
+            if [ -n "${latest_out}" ]; then
+                latest_str="$(basename "${latest_out}")"
+            fi
+        fi
+        printf "%-12s | %-12s | %-6s | %-6s | %s\n" "${agent}" "${display_name}" "${in_count}" "${out_count}" "${latest_str}"
+    done
+
+    echo ""
+    echo " 📦 專案工程團隊 (Engineering Agents)"
     for agent in "${project_agents[@]}"; do
         local display_name=$(module_to_display_name "${agent}")
         local in_count=0
@@ -134,7 +157,7 @@ cmd_status() {
     done
     
     echo ""
-    echo " 🤝 支援角色 (非 WaW 專案成員)"
+    echo " 🤝 平台運維與策略支援 (Platform & Strategy Support)"
     for agent in "${support_agents[@]}"; do
         local display_name=$(module_to_display_name "${agent}")
         local in_count=0
@@ -203,7 +226,7 @@ ${desc}
 
 ---
 
-## 📝 標準回報格式
+## 📝 標準回報格式（嚴格遵守鐵證法則，缺原生輸出直接駁回）
 
 \`\`\`markdown
 # 任務回報：${task_id}
@@ -211,14 +234,18 @@ ${desc}
 **完成時間**：$(date '+%Y-%m-%d %H:%M')  
 **執行者**：${target}
 
-## 執行結果
-- 具體變更與輸出摘要
+## 1. 執行結果摘要
+- 核心修改與處理概述
 
-## 驗收確認
-- [x] 功能已驗證
-- [x] 無回退錯誤
+## 2. 驗收鐵證（必填！嚴禁口頭宣稱）
+- **Git 變更**：\`git status -s\` 或 \`git diff --stat\` 輸出
+- **執行/測試/日誌**：真實命令最後 5~10 行截斷輸出（如 syntax check, build, ping 或報錯原句）
 
-## 結論
+## 3. 驗收確認
+- [x] 鐵證日誌已附上（無輸出視為未完成）
+- [x] 功能已驗證 / 若遇阻礙已如實貼上報錯原句
+
+## 4. 結論
 ✅ 完成 / ❌ 遇到問題
 \`\`\`
 
