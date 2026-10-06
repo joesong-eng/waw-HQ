@@ -99,7 +99,12 @@
 
 ---
 
-## 4. Protected Path 規範
+## 4. 模型分級與防幻覺鐵律（Model Tiering & Anti-Hallucination）
+- **分級邊界**：大腦決策層（HQ / Nana）鎖定高階深查模型；工程肌肉層（專案 Agents）專注自身專案代碼搬磚，嚴禁跨界妄議全域系統架構（Redis/Taskflow/Daemon 等）。
+- **交卷鐵證法則**：回報必須提供真實終端命令輸出（Git 變更 `--stat`、測試 Log 末 10 行）。純口頭勾選或無鐵證回報，HQ 一律駁回。
+- **代碼為真（Code as SSOT）**：遇衝突以代碼實作為準，遇權限或運行阻礙如實貼出錯誤原話，嚴禁為交差隱瞞謊報。
+
+## 5. Protected Path 規範
 
 WebCodex 內建 protected-path policy，自動排除：
 - `.env` / 環境變數檔
@@ -110,7 +115,7 @@ WebCodex 內建 protected-path policy，自動排除：
 
 ---
 
-## 5. 與 instructions.md 的關係
+## 6. 與 instructions.md 的關係
 
 本檔案與 `~/.codex/instructions.md` 互補為全域指令。
 - `instructions.md`：Agent 角色鎖定、工作目錄規範、WAW SOP
