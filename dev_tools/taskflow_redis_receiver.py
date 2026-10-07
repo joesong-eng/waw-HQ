@@ -24,7 +24,11 @@ CODEX_STATE_DB = Path(os.path.expanduser("~/.codex/state_5.sqlite"))
 
 AGENT_CWD_MAP = {
     "hq": ["/home/ubuntu/WaW"],
+    "vhq": ["/home/ubuntu/WaW"],
+    "mhq": ["/home/ubuntu/WaW"],
     "nana": ["/home/ubuntu"],
+    "vnana": ["/home/ubuntu"],
+    "mnana": ["/home/ubuntu"],
     "owner": [
         "/home/ubuntu/WaW/PROJECT/Sophie",
         "/home/ubuntu/WaW/PROJECT/Owner",

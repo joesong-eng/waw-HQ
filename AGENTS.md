@@ -32,12 +32,14 @@
 |:---|:---|:---|
 | Shannie | Executive Assistant / Strategic Advisor | 專屬 JOE 的策略與決策支援，不管理程式碼，透過 Taskflow 傳遞商業與決策上下文 |
 
-### 1.3 平台運維與主機管家 (Platform & Host Butler)
+### 1.3 指揮與運維四方矩陣 (Four Pillars Matrix: mHQ / mNana / vHQ / vNana)
 
-| 角色 | 職責 | 說明 |
-|:---|:---|:---|
-| Nana (本機) | Host Butler / Platform Ops | 本機 Mac `iLUMB.local` 主機總管，專案根 `/Users/ilawusong/AIPP/b202HOME`。守護本機 LaunchAgents、AI 網關（9router/opencodex/headroom）、SSH 隧道、WebCodex 後端、本機 WaW 工作區，不介入 WaW 業務代碼 |
-| Nana (遠端) | Host Butler / Platform Ops | VPS bessie202（`ssh HQ`）主機總管，專案 202Centcom / `/home/ubuntu`。守護 9router、Redis、Hermes、Taskflow Receiver 常駐運行 |
+| 極簡代號 | 英文正式 ID | 正式職稱 | 主機位置 / CWD | 職責與守護邊界 |
+|:---|:---|:---|:---|:---|
+| **mHQ** | `Mac-HQ` | 總指揮大腦 (Command HQ) | Mac 本機 (`iLUMB.local`)<br>`/Users/ilawusong/Documents/WaW` | 與 Joe 共同進行戰略決策與架構規劃、發起跨主機會議工單、宏觀架構裁決 |
+| **mNana** | `Mac-Nana` | 本機總管 (Mac Butler) | Mac 本機 (`iLUMB.local`)<br>`/Users/ilawusong/AIPP/b202HOME` | 守護 Mac LaunchAgents、AI 網關、SSH 隧道、本地工具鏈，封存 Mac 業務 repo 防誤推 |
+| **vHQ** | `VPS-HQ` | 開發總指揮 (Dev HQ) | VPS bessie202<br>`/home/ubuntu/WaW` | 202 開發區現場總指揮官、指揮與驗收 8 大業務 Agent 代碼、唯一業務 GitHub 推送發起者 |
+| **vNana** | `VPS-Nana` | 雲端主機總管 (Host Butler) | VPS bessie202<br>`/home/ubuntu` (202Centcom) | 守護 202 系統環境、Redis、Taskflow Receiver、9router、生產 VPS SSH 通道 |
 
 ---
 

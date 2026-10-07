@@ -59,7 +59,7 @@ detect_agent() {
 }
 
 AGENT="$(detect_agent)"
-DEV_TOOLS_DIR="$(cd "$(dirname "$0")" && pwd)"
+DEV_TOOLS_DIR="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
 ROOT_DIR="$(cd "${DEV_TOOLS_DIR}/.." && pwd)"
 TASKFLOW_DIR="${ROOT_DIR}/.taskflow"
 OUTBOX_DIR="${TASKFLOW_DIR}/${AGENT}/outbox"

@@ -32,8 +32,8 @@ agent_to_module() {
         coli|waws3|iotwaws3) echo "coli";;
         sidney|signalhub|signal) echo "signalhub";;
         shannie) echo "shannie";;
-        nana) echo "nana";;
-        hq) echo "hq";;
+        nana|vnana|mnana) echo "nana";;
+        hq|vhq|mhq) echo "hq";;
         *) echo "${name}";;
     esac
 }

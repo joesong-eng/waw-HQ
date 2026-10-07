@@ -81,3 +81,12 @@ target/
 .taskflow/taskflow_sessions.json
 .taskflow/*.log
 .taskflow/**/*.log
+
+# Backup and temp files
+*.bak.*
+*.bak
+*.old
+.taskflow/mhq/
+.taskflow/mnana/
+.taskflow/vhq/
+.taskflow/vnana/
