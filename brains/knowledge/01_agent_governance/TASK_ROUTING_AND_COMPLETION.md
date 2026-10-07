@@ -57,7 +57,7 @@ HQ 收到可行性報告後：
 ### 第一次派發範本
 
 ```
-<agent_name>
+@AgentName
 
 【任務】{任務名稱}
 
@@ -80,7 +80,7 @@ HQ 收到可行性報告後：
 ### 第二次派發範本（審核通過後）
 
 ```
-<agent_name>
+@AgentName
 
 可行性報告審核通過。
 
@@ -164,20 +164,29 @@ def identify_project(user_message):
 
 #### 步驟 2: 派發任務
 
-**唯一方式: hq_task_flow.sh（Redis Pub/Sub）**
-```bash
-./scripts/hq_task_flow.sh task <agent> <task_id> "<描述>" [priority]
-# 範例
-./scripts/hq_task_flow.sh task sophie TASK_20260610_001 "實作 API" high
+**方式 A: Chat Bridge (推薦)**
+```python
+def dispatch_via_chat_bridge(project, instruction):
+    task_id = f"TASK_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
+    
+    message = {
+        "type": "task",
+        "from": "HQ",
+        "to": project,
+        "task_id": task_id,
+        "instruction": instruction,
+        "timestamp": datetime.now().isoformat()
+    }
+    
+    post_message(sender="HQ", content=json.dumps(message))
+    return task_id
 ```
-
-> ~~Chat Bridge~~ 已於 2026-06-06 廢棄，禁止使用。
 
 **方式 B: Exchange 文件夾**
 ```python
 def dispatch_via_exchange(project, instruction):
     task_id = f"TASK_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-    inbox_path = f"~/Documents/WaW/{project}/exchange/{project}_inbox"
+    inbox_path = f"~/Documents/sysWawIot/{project}/exchange/{project}_inbox"
     
     with open(f"{inbox_path}/{task_id}.md", "w") as f:
         f.write(f"# {task_id}\n\n{instruction}")
@@ -514,7 +523,7 @@ Phase 2 已完成並通過驗收，可進入 Phase 3。
 #### 1. Git 驗證
 ```bash
 # 本地倉庫
-git -C ~/Documents/WaW/[Project] log -1 --oneline
+git -C ~/Documents/sysWawIot/[Project] log -1 --oneline
 
 # 生產環境
 ssh server "cd /path && git log -1 --oneline"
@@ -561,7 +570,7 @@ curl -I "https://xxx/page"
 
 #### 第一次違規
 1. 記錄到 `brains/history/punishment.log`
-2. 在 `.taskflow` 發出警告
+2. 在 Chat Bridge 發出警告
 3. 要求立即修正
 4. 給予 2 小時時間
 
@@ -606,7 +615,7 @@ curl -I "https://xxx/page"
 
 **正確做法**:
 ```
-立即在 `.taskflow` 回報：
+立即在 Chat Bridge 回報：
 
 "Phase X 遇到問題：
 - 問題描述：[具體錯誤]
@@ -703,5 +712,5 @@ curl -I "https://xxx/page"
 ### 排除混淆
 > 容易混淆但實際無關的文件
 
-- `../05_business_flows/kiosk_v0_exchange/KIOSK_EXCHANGE_FLOW.md` - 業務流程文件，與任務路由規範無直接關係（但執行業務任務時需遵守路由規範）
-- `../02_technical_standards/TECHNICAL_NAMING_AND_PAYLOAD_STANDARD.md` - 技術規範文件，與任務路由規範無直接關係（但執行 MQTT 相關任務時需遵守技術規範）
+- `../05_business_flows/kiosk_v0/kiosk_member_exchange_flow.md` - 業務流程文件，與任務路由規範無直接關係（但執行業務任務時需遵守路由規範）
+- `../02_technical_standards/MQTT_TOPIC_STANDARD.md` - 技術規範文件，與任務路由規範無直接關係（但執行 MQTT 相關任務時需遵守技術規範）

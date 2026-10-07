@@ -19,7 +19,7 @@
 ## 伺服器資訊
 
 ### Member VPS (win.tg25.win)
-- **HostName**: `129.146.103.177`
+- **HostName**: `129.146.0.47`
 - **Port**: `39022`
 - **User**: `ubuntu`
 - **別名**: `yd47` (Oracle 2G/16M)
@@ -57,7 +57,7 @@ ssh infra
 - **Port**: `39022`
 - **User**: `ubuntu`
 - **別名**: `yd174`
-- **專案路徑**: `/www/wwwroot/iot.tg25.win`
+- **專案路徑**: `/www/wwwroot/iot.tg25.win/wawv9`
 - **服務**: Owner 後台
 
 **連線指令**:
@@ -84,7 +84,7 @@ ssh yd16
 ---
 
 ### iHub VPS (ihub.tg25.win)
-- **HostName**: `129.146.103.177` (與 Member 同機)
+- **HostName**: `129.146.0.47` (與 Member 同機)
 - **Port**: `39022`
 - **User**: `ubuntu`
 - **別名**: `ihub`
@@ -106,7 +106,7 @@ ssh ihub
 
 ```
 Host yd47
-    HostName 129.146.103.177
+    HostName 129.146.0.47
     Port 39022
     User ubuntu
     IdentityFile ~/.ssh/id_rsa
@@ -477,15 +477,15 @@ npm run build
 
 - `V9_OPS_AUTOMATION.md` - V9 自動化運維工具，一鍵部署指令
 - `../01_agent_governance/TASK_ROUTING_AND_COMPLETION.md` - 任務完成標準，部署後驗證規範
-- `../02_technical_standards/TECHNICAL_NAMING_AND_PAYLOAD_STANDARD.md` - MQTT 主題規範，Infra 部署相關
+- `../02_technical_standards/MQTT_TOPIC_STANDARD.md` - MQTT 主題規範，Infra 部署相關
 
 ### 弱關聯（參考）
 > 可選閱讀，提供額外背景
 
-- `../05_business_flows/kiosk_v0_exchange/KIOSK_IDENTIFICATION_SYSTEM.md` - 識別碼體系，理解系統架構
+- `../05_business_flows/kiosk_v0/kiosk_identification_system.md` - 識別碼體系，理解系統架構
 - `../02_technical_standards/WEBSOCKET_CHANNEL_STANDARD.md` - WebSocket 頻道規範，Member Reverb 部署相關
 
 ### 排除混淆
 > 容易混淆但實際無關的文件
 
-- `../05_business_flows/game_v0_arcade/qrcode_url_unification_plan.md` - QR Code 統一計劃，與部署流程無直接關係（但部署後需驗證 QR Code 功能）
+- `../05_business_flows/game_v0/qrcode_url_unification_plan.md` - QR Code 統一計劃，與部署流程無直接關係（但部署後需驗證 QR Code 功能）

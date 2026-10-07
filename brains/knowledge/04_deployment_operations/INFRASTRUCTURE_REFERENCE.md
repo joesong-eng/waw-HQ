@@ -23,8 +23,8 @@
 
 | 別名 | IP | 用途 | 專案 |
 |------|-----|------|------|
-| `yd47` | `129.146.103.177` | Member + iHub VPS | `win.tg25.win`、`ihub.tg25.win` |
-| `ihub` | `129.146.103.177` | iHub 專用別名（同 yd47） | `ihub.tg25.win` |
+| `yd47` | `129.146.0.47` | Member + iHub VPS | `win.tg25.win`、`ihub.tg25.win` |
+| `ihub` | `129.146.0.47` | iHub 專用別名（同 yd47） | `ihub.tg25.win` |
 | `yd174` | `129.153.116.174` | Owner VPS | `iot.tg25.win` |
 | `infra` | `141.148.165.50` | Infra VPS（DB + MQTT） | `api.tg25.win` |
 | `db` | `141.148.165.50` | Infra DB 別名（同 infra） | MySQL、Redis |
@@ -64,7 +64,7 @@ ssh yd47 "pm2 status"
 **查 iotv9（Owner DB）**：
 ```bash
 # 方式 1：透過 Owner 的 Laravel tinker
-ssh yd174 "php /www/wwwroot/iot.tg25.win/artisan tinker --execute=\"echo json_encode(DB::table('kiosks')->limit(5)->get());\""
+ssh yd174 "php /www/wwwroot/iot.tg25.win/wawv9/artisan tinker --execute=\"echo json_encode(DB::table('kiosks')->limit(5)->get());\""
 
 # 方式 2：SSH 到 infra 直接查
 ssh infra "mysql -u root iotv9 -e 'SELECT node_id FROM kiosks LIMIT 5;'"
@@ -195,7 +195,7 @@ win.tg25.win/
 
 ### Owner (iot.tg25.win)
 
-**專案路徑**: `/www/wwwroot/iot.tg25.win`
+**專案路徑**: `/www/wwwroot/iot.tg25.win/wawv9`
 
 **主要目錄**:
 ```
@@ -550,7 +550,7 @@ ssh infra "mysql -u iot_user -p***REMOVED*** iotv9 -e \"SELECT chip_id, status, 
 
 - `DEPLOYMENT_GUIDE.md` - 部署流程指南
 - `V9_OPS_AUTOMATION.md` - V9 自動化運維工具
-- `../02_technical_standards/TECHNICAL_NAMING_AND_PAYLOAD_STANDARD.md` - MQTT 主題規範
+- `../02_technical_standards/MQTT_TOPIC_STANDARD.md` - MQTT 主題規範
 
 ---
 
@@ -571,8 +571,8 @@ ssh infra "mysql -u iot_user -p***REMOVED*** iotv9 -e \"SELECT chip_id, status, 
 ### 中關聯（建議讀）
 > 了解完整系統架構，建議閱讀
 
-- `../02_technical_standards/TECHNICAL_NAMING_AND_PAYLOAD_STANDARD.md` - MQTT 主題規範，Infra 服務相關
-- `../05_business_flows/kiosk_v0_exchange/KIOSK_IDENTIFICATION_SYSTEM.md` - 識別碼體系，理解 chip_id/node_id 對應關係
+- `../02_technical_standards/MQTT_TOPIC_STANDARD.md` - MQTT 主題規範，Infra 服務相關
+- `../05_business_flows/kiosk_v0/kiosk_identification_system.md` - 識別碼體系，理解 chip_id/node_id 對應關係
 - `V9_OPS_AUTOMATION.md` - V9 自動化運維工具，快速部署指令
 
 ### 弱關聯（參考）
@@ -584,4 +584,4 @@ ssh infra "mysql -u iot_user -p***REMOVED*** iotv9 -e \"SELECT chip_id, status, 
 ### 排除混淆
 > 容易混淆但實際無關的文件
 
-- `../05_business_flows/game_v0_arcade/GAME_V0_FLOW_AND_SESSION.md` - 遊戲機業務流程，與基礎設施無直接關係（但 Owner 專案部署在 yd174）
+- `../05_business_flows/game_v0/game_v0_flow.md` - 遊戲機業務流程，與基礎設施無直接關係（但 Owner 專案部署在 yd174）

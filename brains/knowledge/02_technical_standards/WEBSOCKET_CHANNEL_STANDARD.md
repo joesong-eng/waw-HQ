@@ -280,7 +280,7 @@ echo.channel('kiosk.kiosk_000');
 1. **提案**：向 HQ 提交提案，說明新頻道/事件的用途、訂閱者、Payload 格式
 2. **審核**：HQ 審核提案，確認不與現有頻道/事件衝突
 3. **更新文件**：HQ 更新本文件，加入新的定義
-4. **通知 Agent**：HQ 透過 `.taskflow` 通知所有相關 Agent
+4. **通知 Agent**：HQ 透過 Chat Bridge 通知所有相關 Agent
 5. **實作**：Agent 根據文件實作，不得偏離規範
 
 **嚴禁自行發明新的頻道名稱或事件格式。**
@@ -289,8 +289,8 @@ echo.channel('kiosk.kiosk_000');
 
 ## 參考文件
 
-- `05_business_flows/kiosk_v0_exchange/KIOSK_IDENTIFICATION_SYSTEM.md`：識別碼體系（chip_id vs node_id）
-- `02_technical_standards/TECHNICAL_NAMING_AND_PAYLOAD_STANDARD.md`：MQTT 主題命名規範
+- `kiosk_identification_system.md`：識別碼體系（chip_id vs node_id）
+- `MQTT_TOPIC_STANDARD.md`：MQTT 主題命名規範
 - `kiosk_exchange_v2/design.md`：Kiosk Exchange v2 設計文件
 
 ---
@@ -316,20 +316,20 @@ echo.channel('kiosk.kiosk_000');
 > 修改 WebSocket 頻道或事件前，必須先閱讀
 
 - `../NAMING_AUTHORITY.md` - 識別碼命名規則（node_id 用於 WebSocket 頻道）
-- `../05_business_flows/kiosk_v0_exchange/KIOSK_IDENTIFICATION_SYSTEM.md` - node_id vs chip_id 詳解
+- `../05_business_flows/kiosk_v0/kiosk_identification_system.md` - node_id vs chip_id 詳解
 
 ### 中關聯（建議讀）
 > 了解 WebSocket 在業務流程中的使用
 
-- `../05_business_flows/kiosk_v0_exchange/KIOSK_EXCHANGE_FLOW.md` - 兌幣流程中的 WebSocket 事件
-- `02_technical_standards/TECHNICAL_NAMING_AND_PAYLOAD_STANDARD.md` - Infra 將 MQTT 轉為 WebSocket
+- `../05_business_flows/kiosk_v0/kiosk_member_exchange_flow.md` - 兌幣流程中的 WebSocket 事件
+- `MQTT_TOPIC_STANDARD.md` - Infra 將 MQTT 轉為 WebSocket
 - `QRCODE_FORMAT_STANDARD.md` - iHub 掃碼後監聽 WebSocket
 - `../04_deployment_operations/INFRASTRUCTURE_REFERENCE.md` - Member Reverb 配置
 
 ### 弱關聯（參考）
 > 提供額外背景
 
-- `../05_business_flows/kiosk_v0_exchange/KIOSK_UX_AND_SCREEN_DESIGN.md` - 三端 UX 流程
+- `../05_business_flows/kiosk_v0/kiosk_three_screen_ux_flow.md` - 三端 UX 流程
 - `../04_deployment_operations/DEPLOYMENT_GUIDE.md` - Member 部署步驟
 
 ### 排除混淆

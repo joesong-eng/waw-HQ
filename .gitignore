@@ -96,3 +96,4 @@ TODO_ENVIRONMENT_SETUP.md
 brains/knowledge/07_archive_reference/*.zip
 brains/knowledge/07_archive_reference/*.pdf
 brains/knowledge/07_archive_reference/*.jpeg
+.taskflow/

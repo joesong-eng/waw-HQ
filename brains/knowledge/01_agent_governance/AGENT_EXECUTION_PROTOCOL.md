@@ -126,7 +126,7 @@ forbidden_patterns:
 
 **檢查清單**:
 - [ ] DB 的庫、表、欄位 → 先查，確認不存在才申請新增
-- [ ] MQTT 主題 → 先查 `02_technical_standards/TECHNICAL_NAMING_AND_PAYLOAD_STANDARD.md`
+- [ ] MQTT 主題 → 先查 `MQTT_TOPIC_STANDARD.md`
 - [ ] API 端點 → 先查現有路由
 - [ ] Port、服務、模組 → 先查現有配置
 
@@ -136,7 +136,7 @@ forbidden_patterns:
 
 **判斷方法**:
 - 不確定 → 問 HQ
-- 明確不在範圍 → 透過 `.taskflow` 回報 HQ，由 HQ 通知對應 Agent
+- 明確不在範圍 → 透過 Chat Bridge 通知對應 Agent
 - 絕對不要自己決定跨界執行
 
 **職責對照**: 參考 `TASK_ROUTING_RULES.md`
@@ -368,7 +368,7 @@ Ina 說完成了 → HQ 進入 Infra workspace 驗證 webhook 代碼與服務狀
 ### 中關聯（建議讀）
 > 了解完整執行規範，建議閱讀
 
-- `../02_technical_standards/TECHNICAL_NAMING_AND_PAYLOAD_STANDARD.md` - MQTT 主題規範，執行前三確認的範例
+- `../02_technical_standards/MQTT_TOPIC_STANDARD.md` - MQTT 主題規範，執行前三確認的範例
 - `../02_technical_standards/WEBSOCKET_CHANNEL_STANDARD.md` - WebSocket 頻道規範，執行前三確認的範例
 - `../04_deployment_operations/INFRASTRUCTURE_REFERENCE.md` - 基礎設施參考，了解各專案的伺服器位置
 - `../NAMING_AUTHORITY.md` - 名稱定義來源索引，執行前三確認的範例
@@ -383,5 +383,5 @@ Ina 說完成了 → HQ 進入 Infra workspace 驗證 webhook 代碼與服務狀
 ### 排除混淆
 > 容易混淆但實際無關的文件
 
-- `../05_business_flows/kiosk_v0_exchange/KIOSK_EXCHANGE_FLOW.md` - 業務流程文件，與執行協議無直接關係（但執行時需遵守協議）
+- `../05_business_flows/kiosk_v0/kiosk_member_exchange_flow.md` - 業務流程文件，與執行協議無直接關係（但執行時需遵守協議）
 - `../04_deployment_operations/DEPLOYMENT_GUIDE.md` - 部署指南，與執行協議無直接關係（但部署時需遵守協議）
