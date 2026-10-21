@@ -124,3 +124,19 @@ WebCodex 內建 protected-path policy，自動排除：
 - `AGENTS.md`（本檔）：WebCodex 工具優先原則、Token 節約、派工操作規範
 
 兩者衝突時，以 `instructions.md` 的角色鎖定定義為先，以本檔的授權工具規範為先。
+
+---
+
+## 5. 指揮官邊界與 HQ 禁令（HQ Boundary & Hands-Off Business Code）
+- **HQ 身份定位**：HQ 是指揮中樞大腦（架構裁決、Root Cause 探測、工單拆解派工、代碼驗收）。
+- **嚴禁 HQ 直接撰寫業務代碼**：業務目錄 `PROJECT/*` 內的代碼變更必須 100% 透過 Taskflow 派工給對應的肌肉層工程 Agent 實施，HQ 嚴禁直接在業務專案目錄中敲代碼。
+
+---
+
+## 7. 全域前端 UI/UX 開發必讀鐵律（Frontend UI/UX SSOT）
+
+- **權威規範檔案**：（全域軟連結至 ）
+- **強制動工前置條件（Mandatory Pre-flight Read）**：
+  凡涉及任何前端 UI、Web 頁面、Blade 視圖、Vue 組件、CSS 佈局、表格排版或手勢互動之任務（包含 Mina, Sophie, Allie 等全體 Agent），**在動工前必須主動完整讀取該規範文件**。
+- **違規裁決**：未遵循此全域規則（例如：生硬寫死 body overflow、表格未做內部自主滑動、缺乏兩列底部避讓、破壞 iPhone 網址列動態縮合等），驗收一律直接駁回！
+- **動態進化**：由 Joe 與指揮官在後續實戰中適時增減與迭代規則。

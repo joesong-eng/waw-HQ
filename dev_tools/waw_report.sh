@@ -77,6 +77,12 @@ else
     FINAL_NAME="${TIMESTAMP}_${BASE_NAME}"
 fi
 
+# 防呆攔截：嚴禁直接把檔案指向 inbox 目錄交卷
+if echo "${REPORT_FILE}" | grep -qE "/inbox/"; then
+    echo "❌ [防呆攔截] 您傳入的檔案位於 inbox 目錄！"
+    echo "💡 交卷應為本地撰寫的工作回報檔案，嚴禁拿 inbox 工單直接交卷。"
+    exit 1
+fi
 TARGET_PATH="${OUTBOX_DIR}/${FINAL_NAME}"
 cp "${REPORT_FILE}" "${TARGET_PATH}"
 
