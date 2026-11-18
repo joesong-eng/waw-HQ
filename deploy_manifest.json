@@ -85,8 +85,8 @@
       "type": "python",
       "service": "mqtt-listener",
       "deploy_commands": [
-        "git pull origin main",
-        "pip install -r requirements.txt",
+        "git pull --ff-only origin main",
+        "if [ -f mqtt/requirements.txt ]; then venv/bin/pip install -r mqtt/requirements.txt; else echo 'No listener dependency manifest; retaining the provisioned venv'; fi",
         "sudo systemctl restart mqtt-listener"
       ],
       "health_check": {

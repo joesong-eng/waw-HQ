@@ -304,6 +304,7 @@ cmd_deploy() {
     local remote_path=$(get_agent_manifest_field "${mod}" "remote_path")
     local b_type=$(get_agent_manifest_field "${mod}" "type")
     local service=$(get_agent_manifest_field "${mod}" "service")
+    local deploy_commands=$(get_agent_manifest_field "${mod}" "deploy_commands")
 
     if [ -z "${ssh_host}" ]; then
         if [ "${b_type}" = "firmware" ]; then
@@ -313,25 +314,29 @@ cmd_deploy() {
         echo "❌ 在 deploy_manifest.json 中找不到 ${mod} 的 ssh_host 設定。"; exit 1
     fi
 
-    # 組合部署指令
+    # Prefer the manifest's ordered commands so each service can declare its real runtime.
     local remote_cmd="cd ${remote_path}"
-    case "${b_type}" in
-        laravel)
-            remote_cmd="${remote_cmd} && git pull origin main && if [ -f package.json ]; then pnpm install && pnpm build; fi && sudo -u www php artisan migrate --force && sudo -u www php artisan optimize:clear"
-            ;;
-        python)
-            remote_cmd="${remote_cmd} && git pull origin main && pip install -r requirements.txt"
-            ;;
-        node)
-            remote_cmd="${remote_cmd} && git pull origin main && npm install && npm run build"
-            ;;
-        *)
-            remote_cmd="${remote_cmd} && git pull origin main"
-            ;;
-    esac
+    local declared_commands
+    declared_commands=$(python3 - "${deploy_commands}" <<'PY'
+import json
+import sys
 
-    if [ -n "${service}" ] && [ "${service}" != "none" ]; then
-        remote_cmd="${remote_cmd} && sudo systemctl restart ${service}"
+try:
+    commands = json.loads(sys.argv[1])
+except (IndexError, json.JSONDecodeError):
+    commands = []
+
+print(" && ".join(command for command in commands if isinstance(command, str) and command))
+PY
+)
+
+    if [ -n "${declared_commands}" ]; then
+        remote_cmd="${remote_cmd} && ${declared_commands}"
+    else
+        remote_cmd="${remote_cmd} && git pull --ff-only origin main"
+        if [ -n "${service}" ] && [ "${service}" != "none" ]; then
+            remote_cmd="${remote_cmd} && sudo systemctl restart ${service}"
+        fi
     fi
 
     echo "🚀 [WaW Precision Deploy] 開始部署: ${target} (${mod})"
