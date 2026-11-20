@@ -1,8 +1,9 @@
-# WaW Member (前端) 全域 UI/UX 與工程防呆鐵律規範 (SSOT)
+# WaW 全站前端 UI/UX 與工程防呆鐵律規範 (SSOT)
 
-> **版本**：v1.0.0  
-> **適用專案**：`PROJECT/Member` (win.tg25.win / 玩家前端站點)  
-> **適用角色**：Mina (Member 專屬 Agent) 及所有接替的 LLM / 工程師  
+> **版本**：v2.0.0 (2026-11-20 整合 Padding 扁平化規範)
+> **適用專案**：全站前端（ali / iot / win / ihub / signal / 9router 及未來新站點)
+> **適用角色**：Mina, Sophie, Allie, Hubie, Sidney 及所有前端工程 Agent
+> **推行策略**：新頁面強制執行，既有頁面分階段改造
 > **核心宗旨**：以玩家體驗為本，杜絕任何因字串長度、螢幕尺寸導致的破版，禁止在不同頁面重複犯同類低級錯誤。
 
 ---
@@ -149,3 +150,93 @@
 - **雙欄/多欄子項目分隔間距 (Inner Column Gap)**：左右 padding 統一使用 **`pr-2.5 / pl-2.5` (10px)**。
 - **列表卡片內距**：統一使用 **`p-3` (12px)**。
 - **邊界全域一致性**：Dashboard、History、Scanner、Toast 等所有視圖的外邊界必須嚴格對齊為 `px-3`，畫面垂直線條對齊乾淨，視覺重心飽滿大氣。
+
+---
+
+## 規則 7：Padding 扁平化與嵌套層數管控鐵律（Padding Flattening & Nesting Control）
+
+> **來源**：audit 2026-11-20 通報（藍圖頁面示範改造已驗證）  
+> **問題根源**：套娃式 Padding 疊加（container → card → sub-block 每層都加 padding）導致手機端可用文字寬度僅 45%  
+> **推行策略**：新頁面強制執行，既有頁面由各站點 Agent 依優先級分階段改造
+
+### 7.1 核心原則
+
+**1. 同一視覺層級只用一個 padding**
+- ❌ 禁止：container 有 padding → card 又有 padding → sub-block 又有 padding
+- ✅ 正確：外層已有 padding，內層不再加水平 padding
+
+**2. 子區塊用分隔線/間距區分，不套 padding 框**
+- ❌ 禁止：`<div class="p-4 rounded-xl bg-slate-950/70 border">` 包在已有 padding 的容器裡
+- ✅ 正確：`<div class="border-l-2 pl-3">` 或 `<div class="border-t pt-3">`
+- 用邊線（border）和間距（space-y / gap）取代背景框（bg + rounded + padding）
+
+**3. 嵌套層數上限**
+- 有水平 padding 的容器最多 **2 層**（外層 container + 一層 card body）
+- 第 3 層起只能用 border / margin / space-y 做視覺分隔
+
+**4. 手機端 padding 標準值**
+
+| 用途 | 手機（<640px） | 桌面（≥640px） |
+|------|---------------|---------------|
+| 最外層 container | `px-3`（12px） | `px-5`（20px） |
+| card header | `px-3 py-3` | `px-4 py-4` |
+| card body | `px-3 py-3` | `px-4 py-4` |
+| 內層文字區塊 | `pl-3`（靠左邊線） | `pl-4` |
+| 子區塊間距 | `space-y-3` | `space-y-5` |
+| data/code 區塊 | `px-2 py-1.5` | `px-3 py-2` |
+
+**5. 可用文字寬度下限**
+- 手機端（375px）可用文字寬度不得低於 **240px**（≈ 屏幕 64%）
+- 公式：`可用寬度 = 屏幕寬 - (最外層padding × 2) - (內層padding × 2) - border`
+- 做新頁面前先算這個值，不達標就砍嵌套層數
+
+### 7.2 檢查清單（每次做新頁面前對照）
+
+- [ ] 容器嵌套不超過 2 層有水平 padding
+- [ ] 子區塊用 border/間距分隔，不用 bg+padding 框
+- [ ] 手機端 container 用 `px-3` 不用 `px-4`
+- [ ] 手機端可用文字寬度 ≥ 240px（375px 屏幕基準）
+- [ ] `sm:` 斷點以上才放大 padding，預設值按手機標準
+
+### 7.3 既有頁面改造優先級（分階段推行）
+
+**P0 - 立即改造**（用戶高頻訪問 + 嚴重套娃）：
+- win.tg25.win：Dashboard、History、Scanner（Mina 負責）
+- iot.tg25.win：儀表板、設備列表、計費頁面（Sophie 負責）
+
+**P1 - 次階段改造**（中頻訪問頁面）：
+- ali.tg25.win：主要業務頁面（Allie 負責）
+- signal.tg25.win：信號中心主頁（Sidney 負責）
+
+**P2 - 後續優化**（低頻頁面或已符合規範）：
+- ihub.tg25.win：APK 下載頁（Hubie 負責）
+- 9router.tg25.win：已完成示範改造（audit 已處理）
+
+### 7.4 藍圖頁面示範改造對照表（參考標準）
+
+| 層級 | 改前 | 改後 | 策略 |
+|------|------|------|------|
+| 最外層 container | `px-4 sm:px-6` | `px-3 sm:px-5` | 收緊 |
+| module-card header | `p-4 sm:p-5` | `px-3 py-3 sm:px-4 sm:py-4` | 收緊 |
+| module-content body | `p-5 sm:p-6` | `px-3 py-3 sm:px-4 sm:py-4` | 收緊 |
+| story 區塊 | `p-4 rounded-xl bg-slate-950/70 border` | `border-l-2 border-amber-500/30 pl-3` | **框→分隔線** |
+| feature-item | `p-4 sm:p-5 rounded-xl bg-slate-900/40 border` | `px-2.5 py-3 border-t border-slate-800/60` | **框→分隔線** |
+
+**效果**：手機端兩側內距 ~120px → ~72px，可用文字寬度 ~170px → ~280px（**+65%**）
+
+---
+
+## 附錄：全站前端 Agent 責任分配
+
+| Agent | 站點 | 職責範圍 |
+|-------|------|---------|
+| Mina | win.tg25.win | 玩家前端（規則 1-7 全部適用） |
+| Sophie | iot.tg25.win | 營運商後台（規則 7 強制，規則 1-6 參考） |
+| Allie | ali.tg25.win | 供應商代理商（規則 7 強制，規則 1-6 參考） |
+| Hubie | ihub.tg25.win | Android APK 下載頁（規則 7 強制） |
+| Sidney | signal.tg25.win | 信號中心（規則 7 強制） |
+| audit | 9router.tg25.win | HQ 內部工具（規則 7 已示範改造） |
+
+---
+
+**最後更新**：2026-11-20（整合 Padding 扁平化規範，版本升級至 v2.0.0）
