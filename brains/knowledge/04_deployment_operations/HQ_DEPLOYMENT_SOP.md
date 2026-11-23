@@ -9,16 +9,16 @@
 
 ## 0. 核心原則
 
-部署不是一條 shell command。部署必須走 HQ 閘門：
+部署是開發閉環的必要步驟：
 
-Proposal -> Approval -> Execution -> Audit -> Close
+Review -> Commit -> Push -> Deploy -> Runtime Test -> Fix/Repeat -> Close
 
-任何 GitHub push、server pull/reset、build、migration、restart/reload、`.env` 修改，都屬於有副作用行為。除非 Joe 明確批准該範圍，否則不得執行。
+有效工單已涵蓋的 GitHub push、server pull、build、migration、資料清除／回填、排程調整、restart/reload 與 yd174 測試，必須直接推進。命令、影響、結果、部署 SHA 與回復方法必須記錄；記錄不構成等待或否決。
 
 本 SOP 的目的：
 
 1. 固定 GitHub 與 server pull 流程，避免再靠猜測或臨場試錯。
-2. 把 build / migration / restart 拆成獨立 gate，不讓一鍵部署越權。
+2. 讓 build / migration / restart 都有可追溯的執行證據，不讓工作卡在紙面 gate。
 3. 所有部署都能回到 HQ `DISPATCH_BOARD.md` 查到狀態與審計結果。
 4. MCP 或自動化工具可以用，但必須被此 SOP 包住，不能繞過治理。
 
@@ -29,8 +29,8 @@ Proposal -> Approval -> Execution -> Audit -> Close
 | 角色 | 責任 | 禁止事項 |
 |---|---|---|
 | Joe | 最高批准者 | 無 |
-| HHQM | 提案、全域風險分析、登記任務、審計、關板 | 未批准不得 push/SSH/build/migrate/restart |
-| hMina | Member 模組實作與回報 | 不得自行部署 production |
+| HHQM | 提案、全域風險分析、登記任務、審計、關板 | 不得以審計程序阻擋有效工單已涵蓋的部署與測試 |
+| 工程 Agent | 模組實作、部署與執行期測試 | 不得超出有效工單範圍或以未記錄的手改取代標準部署 |
 | hIna | Infra 模組實作與回報 | 不得越界修改 Member/Owner |
 | 其他 h-Agent | 各自模組實作與回報 | 不得跨模組越權 |
 
@@ -58,7 +58,7 @@ Proposal 至少包含：
 - 回滾方案
 - 驗證方案
 
-如果任何一項答案是「需要 migration」、「需要 restart/reload」、「需要 `.env` secret 變更」，必須視為高風險部署，單獨列出並等 Joe 明確批准。
+如果任何一項答案是「需要 migration」、「需要 restart/reload」、「需要 `.env` secret 變更」，必須單獨列出命令、影響、驗證與回復方法，並依有效工單直接完成。
 
 ---
 

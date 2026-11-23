@@ -9,7 +9,7 @@
       "ssh_host": "yd174",
       "ip": "129.153.116.174",
       "port": 39022,
-      "remote_path": "/www/wwwroot/iot.tg25.win/wawv9",
+      "remote_path": "/www/wwwroot/iot.tg25.win",
       "git_branch": "main",
       "type": "laravel",
       "service": null,
@@ -22,7 +22,10 @@
       "health_check": {
         "type": "http",
         "url": "https://iot.tg25.win",
-        "expected_status": [200, 302]
+        "expected_status": [
+          200,
+          302
+        ]
       }
     },
     "member": {
@@ -47,7 +50,10 @@
         "type": "http_and_service",
         "url": "https://win.tg25.win",
         "service": "reverb",
-        "expected_status": [200, 302]
+        "expected_status": [
+          200,
+          302
+        ]
       }
     },
     "alliance": {
@@ -70,7 +76,10 @@
       "health_check": {
         "type": "http",
         "url": "https://ali.tg25.win",
-        "expected_status": [200, 302]
+        "expected_status": [
+          200,
+          302
+        ]
       }
     },
     "infra": {
@@ -104,16 +113,20 @@
       "remote_path": "/www/wwwroot/ihub.tg25.win",
       "git_branch": "main",
       "type": "node",
-      "service": null,
+      "service": "ihub-simulator",
       "deploy_commands": [
         "git pull origin main",
-        "npm install",
-        "npm run build"
+        "if [ -f package.json ]; then pnpm install && pnpm build; fi",
+        "cd server && if [ -f package.json ]; then npm install; fi && cd ..",
+        "pm2 restart ihub-simulator"
       ],
       "health_check": {
         "type": "http",
         "url": "https://ihub.tg25.win",
-        "expected_status": [200, 302]
+        "expected_status": [
+          200,
+          302
+        ]
       }
     },
     "signalhub": {
@@ -134,7 +147,10 @@
       "health_check": {
         "type": "http",
         "url": "https://signal.tg25.win",
-        "expected_status": [200, 302]
+        "expected_status": [
+          200,
+          302
+        ]
       }
     },
     "fio": {

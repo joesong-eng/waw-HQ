@@ -23,7 +23,7 @@
 
 - **唯一寫入源**：202 為業務代碼的唯一編輯與編譯環境。
 - **Mac 唯讀**：Mac 本機業務 repo 已解除 remote，僅作參考與封存，嚴禁 push。
-- **生產 VPS Pull-Only**：生產 VPS（yd174, yd177, yd16, infra）嚴格限制 pull-only，嚴禁線上編輯、commit 或 push。
+- **生產 VPS 同步**：生產 VPS（yd174, yd177, yd16, infra）接收 202 已審來源的部署，並作為完整依賴的執行期測試場；避免未記錄的線上手改。
 - **Taskflow 本地化**：202 的 `.taskflow/` 已完全在地化並由 `.gitignore` 排除，嚴禁推送到遠端 GitHub。
 
 ---

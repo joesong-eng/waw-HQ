@@ -24,30 +24,29 @@
 
 ---
 
-## 🛠️ 資料庫變更申請 (Change Request)
+## 🛠️ 開發期資料庫變更與驗證
 
-**唯一合法路徑：Agent 提案 → Ina 審核設計 → Ina 執行。**
+有效工單涵蓋資料庫變更時，對應工程 Agent 可建立 migration、執行 DDL／資料清除／回填，並在實際承載服務的環境完成驗證。對 Owner H-02，yd174／iot.tg25.win 是開發階段的整合測試場，不能以「需 Ina 另行審核」或「不可跑 migration」停住上線閉環。
 
-1.  **禁止自行執行 DDL**：嚴格禁止在任何 VPS 上執行 `php artisan migrate` 或手動 `ALTER TABLE`。
-2.  **禁止自行建立 Migration**：Laravel Migration 會導致多專案衝突，一律由 Ina 使用 Raw SQL 管理。
-3.  **申請格式**：
-    - 標註 `@Ina RFI: [DB 變更需求]`
-    - 描述「要什麼」與「為什麼」
-    - 不得附帶 SQL，不得指定欄位類型（由 Ina 專業設計）。
+每次操作須回報：
+
+1. migration／SQL 與受影響資料的精確範圍；
+2. 實際執行命令與結果；
+3. 部署 SHA、驗證查詢與可回復方式。
 
 ---
 
 ## 🚫 禁止行為 (Hard Prohibitions)
 
-- **❌ 禁止直接連線**：嚴格禁止略過 SSH 隧道直接嘗試連線資料庫 IP。
-- **❌ 禁止私下改動**：即使具備權限，嚴格禁止未經 Ina 與 HQ 核准私自改動生產環境 Schema。
+- **連線方式**：依現場既有 SSH／應用程式設定連線；不要假設本機有資料庫服務。
+- **變更來源**：Schema 與資料變更必須由受審程式、migration 或明確 SQL 執行，並保留可追溯記錄；不以未記錄的手改取代部署流程。
 - **❌ 禁止本地 DB 假設**：不要假設執行環境有 MySQL 服務。所有連線必須經由 `.env` 配置的隧道埠口。
 
 ---
 
 ## 🔄 常識記憶注入 (Neural Link)
 
-- **Sophie (Owner)**：你的資料在 `infra`，透過 3308 連接。不要在 `yd174` 找 MySQL。
+- **Sophie (Owner)**：Owner DB 位於 `infra`，應透過 yd174 的應用程式／既有連線設定執行 Owner 整合測試與 migration。
 - **Mina (Member)**：你的資料在 `infra`，由 `Ina` 維護穩定性。
 - **Allie (Alliance)**：你的資料也在 `infra`，這就是為什麼你之前 3308 連不上的原因（需要隧道）。
 - **Hubie (iHub)**：APK 所有的資料上傳點最終都指向 `infra` 的資料庫。

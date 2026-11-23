@@ -99,6 +99,19 @@
 2. **編譯日誌只取 tail 與 error，嚴禁全量傾印**（如 `pnpm build 2>&1 | tail -n 25`）。
 3. **版本比對先看統計，後審細節**（優先 `git status -s` 或 `git diff --stat`）。
 
+### 3.5 bessie202 開發機與 Owner 生產驗收流程（Joe 明確裁定）
+- **bessie202 (`/home/ubuntu/WaW`) 是開發／編輯與 HQ 審查環境，不是 Owner/Laravel 整合測試環境**；此機沒有 Owner 專案所需的正式 PHP/Laravel `vendor`、Owner DB、MQTT 等依賴。不要因這些依賴缺失就停下驗收，也不要把靜態檢查或臨時隔離 Docker 測試宣稱為 Owner 完整驗收。
+- **bessie202 非測試機鐵律（Joe，2026-11-18）**：bessie202 對所有專案只負責編輯、Git、靜態檢查與審查；它一律不是 DB、MQTT、Redis 或其他生產依賴的 client、整合測試或執行期測試環境。禁止在 bessie202 跑 DB client／查詢、MQTT client／訂閱、Redis client、port probe、SSH tunnel 或任何藉由 tunnel/轉送做的連線測試；不得以「不得已」自行創造例外。日常程式驗收只能在實際承載服務的生產／等價測試主機執行。`waw deploy` 從 bessie202 發起的 SSH 僅是受版控部署傳輸；驗證命令與服務行為必須在目標主機內執行並如實標示。
+- **Infra 執行期驗收與部署**：`infra`（`141.148.165.50:/home/ubuntu/tg25-infra`）是 MQTT Listener 及其 DB/MQTT 依賴的實際執行環境。標準流程固定為 bessie202 編輯與 commit → vHQ push GitHub `main` → `~/WaW/waw deploy infra` 從 infra 主機 `git pull --ff-only origin main`、依 manifest 處理依賴、重啟 `mqtt-listener` → 在 infra 主機做 service／DB／MQTT 執行期驗收。禁止 SFTP upload 或直接在 infra 修改受版控業務檔案。
+- **Owner（Sophie）程式碼完成後的推進路徑**：Sophie 在本機完成修改與必要隔離檢查並 commit → vHQ 立即審查、push 與標準部署至 yd174 → Sophie 在 yd174 執行符合變更範圍的 Laravel／HTTP／實際流程驗收 → 有失敗即由 Sophie 修正、vHQ 再部署、重驗。不得因 bessie202 缺 PHP/vendor 而要求 Sophie 把測試跑通才准部署，也不得以靜態檢查取代 yd174 執行期測試。
+- **部署後驗收是必要推進步驟**：靜態檢查與可用的開發期檢查只作前置風險篩查，不取代 yd174 部署後測試。回報須明確區分「靜態／隔離測試」「已部署」「yd174 執行期測試」三種狀態。
+- **執行記錄而非阻擋**：有效工單涵蓋 migration／DDL、資料清除或回填、排程、push、部署時，直接依標準流程執行並記錄精確命令、影響、結果與回復方法；不得再把這些項目列為一律禁止或無限期等待。
+- **開發階段測試資料裁定（Joe，2026-11-18）**：iot.tg25.win／yd174 尚未面對真實市場客戶；目前既有帳戶、訂閱與帳務均為開發測試資料。H-02 舊有 51 筆 subscription 與欠款歷史均不保留，連同只服務欠款的欄位／表依新 migration 清除。新建立／續訂資料必須依自然月 entitlement 寫入 `billing_month=YYYY-MM`，權益以 `billing_month` 與 `status='active'` 判定。
+
+### 3.6 Taskflow 結案清理（Joe 明確裁定）
+- inbox／outbox 只放未完成或尚待審核的工作；HQ 收到並審查完回報後，立即使用 `./dev_tools/waw_ops.sh close <agent> <key>` 歸檔同一工作串。
+- 新工單取代舊工單時，先歸檔被取代的 inbox／outbox 文件，再派送唯一有效工單，避免工程 Agent 同時遵循相互衝突的指令。
+
 ---
 
 ## 4. 模型分級與防幻覺鐵律（Model Tiering & Anti-Hallucination）
