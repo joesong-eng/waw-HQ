@@ -83,7 +83,11 @@ ALIAS_MAP = {
     "kiosk": "fio",
     "iotkiosk_v0": "fio",
     "waws3": "coli",
-    "iotwaws3": "coli"
+    "iotwaws3": "coli",
+    "vnana": "nana",
+    "mnana": "nana",
+    "vhq": "hq",
+    "mhq": "hq"
 }
 
 def log(msg):
