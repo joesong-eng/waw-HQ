@@ -22,6 +22,9 @@ TASKFLOW_ROOT = Path(os.path.expanduser("~/WaW/.taskflow"))
 SESSIONS_FILE = TASKFLOW_ROOT / "taskflow_sessions.json"
 CODEX_STATE_DB = Path(os.path.expanduser("~/.codex/state_5.sqlite"))
 
+
+# 2026-11-27 Joe 指示：vHQ / vNana 移植至 WorkBuddy，暫停 Codex 端自動喚醒
+DISABLED_AGENTS = {"hq", "nana"}
 AGENT_CWD_MAP = {
     "hq": ["/home/ubuntu/WaW"],
     "vhq": ["/home/ubuntu/WaW"],
@@ -67,6 +70,14 @@ AGENT_CWD_MAP = {
         "/home/ubuntu/WaW/PROJECT/IOTwawS3",
         "/home/ubuntu/WaW/PROJECT/Coli"
     ],
+    "nova": [
+        "/home/ubuntu/WaW/PROJECT/NovaCore",
+        "/home/ubuntu/WaW/PROJECT/Nova"
+    ],
+    "kiddy": [
+        "/home/ubuntu/WaW/PROJECT/KioskPay",
+        "/home/ubuntu/WaW/PROJECT/Kiddy"
+    ],
     "shannie": [
         "/home/ubuntu/WaW/shannie",
         "/home/ubuntu/shannie"
@@ -84,6 +95,8 @@ ALIAS_MAP = {
     "iotkiosk_v0": "fio",
     "waws3": "coli",
     "iotwaws3": "coli",
+    "novacore": "nova",
+    "kioskpay": "kiddy",
     "vnana": "nana",
     "mnana": "nana",
     "vhq": "hq",
@@ -190,6 +203,9 @@ def claim_task_id(r, lock_key, ttl_seconds=600):
 
 def wake_agent(agent, task_id, event_type):
     agent_key = normalize_agent(agent)
+    if agent_key in DISABLED_AGENTS:
+        log(f"⏸️ Agent [{agent_key}] 已停用自動喚醒，工單保留於 inbox/outbox ({task_id})")
+        return False
     uuid = get_session_uuid(agent_key)
     if not uuid:
         log(f"ℹ️ Agent [{agent_key}] 目前無在線活躍會話，工單已安全保存在 inbox/outbox 檔案信箱中 ({task_id})")

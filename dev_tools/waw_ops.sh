@@ -31,6 +31,8 @@ agent_to_module() {
         fio|kiosk|iotkiosk_v0) echo "fio";;
         coli|waws3|iotwaws3) echo "coli";;
         sidney|signalhub|signal) echo "signalhub";;
+        nova|novacore) echo "nova";;
+        kiddy|kioskpay) echo "kiddy";;
         shannie) echo "shannie";;
         nana|vnana|mnana) echo "nana";;
         hq|vhq|mhq) echo "hq";;
@@ -49,6 +51,8 @@ module_to_display_name() {
         fio) echo "Fio";;
         coli) echo "Coli";;
         signalhub) echo "Sidney";;
+        nova) echo "Nova";;
+        kiddy) echo "Kiddy";;
         shannie) echo "Shannie";;
         nana) echo "Nana";;
         hq) echo "HQ";;
@@ -106,7 +110,7 @@ cmd_status() {
     echo " 📊 WaW 體系任務流與信箱即時狀態 (.taskflow)"
     echo "================================================================================"
     local hq_agents=("hq")
-    local project_agents=("owner" "member" "infra" "alliance" "ihub" "signalhub" "fio" "coli")
+    local project_agents=("owner" "member" "infra" "alliance" "ihub" "signalhub" "fio" "coli" "nova" "kiddy")
     local support_agents=("nana" "shannie")
     
     printf "%-12s | %-12s | %-6s | %-6s | %s\n" "模組/代號" "Agent" "Inbox" "Outbox" "最新回報"

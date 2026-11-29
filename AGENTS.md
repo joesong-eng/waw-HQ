@@ -26,6 +26,24 @@
 | Fio | Firmware | IOTkiosk_v0 兌幣卡 | 本地硬體燒錄 / OTA | - |
 | Coli | Firmware | IOTwawS3 遊戲採集卡 | 本地硬體燒錄 / OTA | - |
 
+### 1.1b 立案中專案（Agent 已存在，但**刻意未註冊**進 1.1 表）
+
+> 這兩個專案有負責人、有工作目錄、有自己的 `AGENTS.md`，但**沒有生產 VPS / 網域 / 守護服務**。
+> 1.1 表要求四項俱全，強行寫入只會產生「有名字、沒駐地」的空話，並讓後續 Agent 誤以為對應機器上有站台。
+> **進入這兩個目錄前，必須先讀該目錄的 `AGENTS.md`。**
+
+| 負責人 | 專案 | 職責 | 開發目錄（bessie202） | 生產環境 | taskflow |
+|:-------|:-----|:-----|:----------------------|:---------|:---------|
+| kiddy | KioskPay | 自動販賣機支付系統 | `/home/ubuntu/WaW/PROJECT/KioskPay` | ❌ 未建立 | `.taskflow/kiddy` |
+| Nova | NovaCore | 工控主板取代電路板／PC（遊戲機台） | `/home/ubuntu/WaW/PROJECT/NovaCore` | ❌ 未建立 | `.taskflow/nova` |
+
+**註冊觸發條件**：該專案第一台機器實際出貨（或首個客戶上線）、需要遠端管理後台，且 Joe 與 vHQ 確認生產 VPS 與網域後，才移入 1.1 表。
+
+**嚴禁混淆**：
+- KioskPay / kiddy = **自動販賣機**（賣飲料零食）
+- NovaCore / Nova = **遊戲機台**（工控主板取代電路板與 PC）
+- 兩者客戶、硬體、商業模式完全不同，不得共用文案、不得互相引用。
+
 ### 1.2 策略與決策支援 (Executive & Strategy)
 
 | 角色 | 職責 | 說明 |
@@ -148,7 +166,8 @@ WebCodex 內建 protected-path policy，自動排除：
 
 ## 7. 全域前端 UI/UX 開發必讀鐵律（Frontend UI/UX SSOT）
 
-- **權威規範檔案**：（全域軟連結至 ）
+- **認知最高憲章**：`/home/ubuntu/WaW/DOCS/USER_FIRST_PRINCIPLE.md`（調用 Skill `user-first`，心法：「到底你是要讓學生好學，還是老師好教？」，嚴禁自嗨與內部思維）。
+- **樣式與版面防破版規範**：`/home/ubuntu/WaW/GLOBAL_UI_UX_RULES.md`（全域軟連結至 `~/.codex/GLOBAL_UI_UX_RULES.md`）。
 - **強制動工前置條件（Mandatory Pre-flight Read）**：
   凡涉及任何前端 UI、Web 頁面、Blade 視圖、Vue 組件、CSS 佈局、表格排版或手勢互動之任務（包含 Mina, Sophie, Allie 等全體 Agent），**在動工前必須主動完整讀取該規範文件**。
 - **違規裁決**：未遵循此全域規則（例如：生硬寫死 body overflow、表格未做內部自主滑動、缺乏兩列底部避讓、破壞 iPhone 網址列動態縮合等），驗收一律直接駁回！

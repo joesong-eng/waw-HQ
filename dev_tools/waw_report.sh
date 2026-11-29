@@ -51,6 +51,8 @@ detect_agent() {
         */PROJECT/SignalHub*|*/PROJECT/Sidney*|*/SignalHub*) echo "signalhub" ;;
         */PROJECT/IOTkiosk_v0*|*/PROJECT/Fio*) echo "fio" ;;
         */PROJECT/IOTwawS3*|*/PROJECT/Coli*) echo "coli" ;;
+        */PROJECT/NovaCore*|*/PROJECT/Nova*) echo "nova" ;;
+        */PROJECT/KioskPay*|*/PROJECT/Kiddy*) echo "kiddy" ;;
         */WaW/shannie*|*/shannie*) echo "shannie" ;;
         /home/ubuntu) echo "nana" ;;
         */WaW*) echo "hq" ;;

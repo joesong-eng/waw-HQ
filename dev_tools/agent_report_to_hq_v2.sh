@@ -26,6 +26,8 @@ agent_to_lower() {
         fio|kiosk) echo "fio";;
         coli|waws3) echo "coli";;
         sidney|signalhub) echo "signalhub";;
+        nova|novacore) echo "nova";;
+        kiddy|kioskpay) echo "kiddy";;
         *) echo "${agent_lower}";;
     esac
 }
