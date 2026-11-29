@@ -63,6 +63,11 @@
   2. IF-P2-03 欠款死任務：配合無欠款新制，自 crontab 清理。
   3. HQ 審查報告：`.taskflow/hq/outbox/20261126_183000_HQ_REVIEW_AUDIT_INFRA.md`。
 
+## Coli (IOTwawS3) v2.0.5 韌體發佈與 SHA256 對齊 (2026-11-30)
+- **狀態**：✅ **已發佈並驗收結案 (Closed, Commit `e5267c7`)**
+  - `hware.tg25.win/api/version.json` 已升級至 `2.0.5` 並補齊 `sha256` / `merged_sha256`。
+  - Alliance (`yd16`) 實測下載 `firmware-v2.0.5.bin` 與 `firmware-v2.0.5-merged.bin` 皆為 `HTTP/2 200`，遠端檔案 SHA256 100% 吻合。
+
 ## SignalHub 安全強化與訂閱門禁開啟 (2026-11-30)
 - **整體狀態**：✅ **SG2-P2-02 / SG2-P2-04 與 D-1 / D-2 全數驗收上線並結案 (Closed, Commit `76283b9`)**
   1. **SG2-P2-02（同步回執 HMAC 驗簽）**：`SignalWebhookDelivery::markAsSuccess()` 驗簽失敗強制 `actualPoints=null` 並記錄告警。
