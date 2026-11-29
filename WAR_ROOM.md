@@ -63,6 +63,14 @@
   2. IF-P2-03 欠款死任務：配合無欠款新制，自 crontab 清理。
   3. HQ 審查報告：`.taskflow/hq/outbox/20261126_183000_HQ_REVIEW_AUDIT_INFRA.md`。
 
+## Infra 安全強化與異地備份閉環 (2026-11-30)
+- **Infra 明文金鑰收斂（Infra P2-1）**：✅ **已部署上線並驗收結案 (Closed, Commit `ff13722`)**
+  - 全專案 29 檔硬編碼 DB / MQTT / API Key 全數抽離至 `.env`（`.env.example` 範本建立），業務代碼敏感明文 grep 歸零；11/11 單元測試通過。
+  - `infra` 主機 `.env`（權限 `600`）就緒，已部署並重啟 `mqtt-listener` / `credit-api`，四大服務全數 `active`。
+- **Infra 3306 白名單收斂（Infra P2-2）**：✅ **已於 `infra` UFW 移除兩個 Hinet 動態 IP（`111.252.69.151`、`61.223.57.239`）與 `bessie202`（`129.146.152.202`）**。
+- **Infra `arrears` 死排程（Infra P2-3）**：✅ **實測確認已由 Ina 於 11-26 清除，無殘留**。
+- **Infra 異地備份（D1）**：✅ **已配置 Google Drive (`rclone` + `crontab` 每日 02:00 UTC)，實測 43M 備份 2 分 52 秒上傳完成**。
+
 ## Coli (IOTwawS3) v2.0.5 韌體發佈與 SHA256 對齊 (2026-11-30)
 - **狀態**：✅ **已發佈並驗收結案 (Closed, Commit `e5267c7`)**
   - `hware.tg25.win/api/version.json` 已升級至 `2.0.5` 並補齊 `sha256` / `merged_sha256`。
