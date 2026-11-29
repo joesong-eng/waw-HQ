@@ -63,6 +63,14 @@
   2. IF-P2-03 欠款死任務：配合無欠款新制，自 crontab 清理。
   3. HQ 審查報告：`.taskflow/hq/outbox/20261126_183000_HQ_REVIEW_AUDIT_INFRA.md`。
 
+## SignalHub 安全強化與訂閱門禁開啟 (2026-11-30)
+- **整體狀態**：✅ **SG2-P2-02 / SG2-P2-04 與 D-1 / D-2 全數驗收上線並結案 (Closed, Commit `76283b9`)**
+  1. **SG2-P2-02（同步回執 HMAC 驗簽）**：`SignalWebhookDelivery::markAsSuccess()` 驗簽失敗強制 `actualPoints=null` 並記錄告警。
+  2. **SG2-P2-04（硬編碼金鑰收斂）**：`LINE_CLIENT_ID`、`WAW_INTERNAL_MASTER_KEY`、`INFRA_INTERNAL_KEY` 全收斂至 `config/services.php` + `.env`；`VerifyInternalKey` 改為 `fail-closed`（未設密鑰回 500、錯 key 回 401）。
+  3. **D-1（藍圖對齊固定 3 秒）**：Shannie 已更新藍圖 `signal-2-1` 為固定 `0/3/6s` 並於外網生效。
+  4. **D-2（訂閱門禁 `SUBSCRIPTION_ENFORCE=true` 開啟）**：`Subscription` 模型對齊 H-02 自然月制（`billing_month=YYYY-MM AND status=active`），`yd174` `.env` 已開啟 `SUBSCRIPTION_ENFORCE=true`。
+  5. **yd174 生產實測鐵證**：無 key 打 `/api/internal/signal/event` 回 401、帶正確 key 回 422；`EnsureSubscriptionActive` 對無訂閱帳號寫入回傳 403 攔截。
+
 ## P1 進行中：SignalHub 獨立審核與推進 (2026-11-26)
 
 ## Taskflow 基礎設施：vHQ / vNana 自動喚醒停用 (2026-11-27)
