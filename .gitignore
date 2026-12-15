@@ -97,3 +97,14 @@ brains/knowledge/07_archive_reference/*.zip
 brains/knowledge/07_archive_reference/*.pdf
 brains/knowledge/07_archive_reference/*.jpeg
 .taskflow/
+
+# --- SIMPOJ Node（2026-12-11 合併）---
+node_modules/
+.workbuddy-ai/
+*.log
+
+# SIMPOJ 執行期狀態（憑證／API key／外部 token 登記簿），不進 git
+.simpoj/
+
+# SIMPOJ bot 編制（執行期資料，各專案不同，不進 git）
+agents/bots.json
