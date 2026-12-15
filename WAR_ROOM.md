@@ -131,7 +131,7 @@
      - **Ina (Infra)**：bessie202 `PROJECT/Infra` → commit → vHQ push GitHub → `waw deploy infra` 至 `infra` (`141.148.165.50`)
      - **Allie (Alliance)**：bessie202 `PROJECT/Alliance` → commit → vHQ push GitHub → `waw deploy allie` 至 `yd16` (`ali.tg25.win`)
      - **Hubie (iHub)**：bessie202 `PROJECT/iHub` → commit → vHQ push GitHub → `waw deploy hubie` 至 `yd177` (`ihub.tg25.win`)
-     - **Sidney (SignalHub)**：bessie202 `PROJECT/SignalHub` → commit → vHQ push GitHub → `waw deploy signalhub` 至 `yd174` (`signal.tg25.win`)
+     - **Sing (SignalHub)**：bessie202 `PROJECT/SignalHub` → commit → vHQ push GitHub → `waw deploy signalhub` 至 `yd174` (`signal.tg25.win`)
      - **共通鐵律**：全部在 bessie202 編輯與 commit → vHQ push 到 GitHub → 目標 VPS `git pull` 拉取並執行編譯／服務重啟 → 依賴與執行期驗證 100% 在目標 VPS 上做，bessie202 絕不連線測試。
   2. **2 大硬體韌體專案（推到 GitHub 後不同於 VPS）**：
      - **Fio (IOTkiosk_v0 兌幣卡)**：bessie202 `PROJECT/IOTkiosk_v0` 編輯與 commit → vHQ push GitHub → 無遠端 VPS，改走本地硬體燒錄／OTA 固件發布。
@@ -185,7 +185,7 @@ audit 回報 Member 需求共識 v2 有 6 項待確認事項（Q1～Q6），需�
 
 ### 既有頁面改造優先級
 - **P0 立即改造**：win.tg25.win (Mina)、iot.tg25.win (Sophie) 高頻頁面
-- **P1 次階段**：ali.tg25.win (Allie)、signal.tg25.win (Sidney)
+- **P1 次階段**：ali.tg25.win (Allie)、signal.tg25.win (Sing)
 - **P2 後續**：ihub.tg25.win (Hubie)、9router (audit 已完成示範)
 
 ### 示範案例
@@ -196,7 +196,7 @@ audit 回報 Member 需求共識 v2 有 6 項待確認事項（Q1～Q6），需�
 ### 執行記錄
 - **Commit**: `6211d06` (2026-11-20)
 - **變更**: `GLOBAL_UI_UX_RULES.md` +95 lines (v1.0.0 → v2.0.0)
-- **適用範圍**: 全站前端 (Mina/Sophie/Allie/Hubie/Sidney/audit)
+- **適用範圍**: 全站前端 (Mina/Sophie/Allie/Hubie/Sing/audit)
 - **來源**: audit 通報 `20261119_173715_通報_移動端Padding扁平化全局規範_20261120.md`
 
 ## 藍圖符合度審核與後續處置 (Shannie 2026-11-19 通報)

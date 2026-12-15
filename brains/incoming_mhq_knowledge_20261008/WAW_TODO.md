@@ -18,10 +18,10 @@
 
 ## 🔴 SignalHub 核心流程
 
-- [x] **[Sidney]** SignalHub 獨立站點建置（signal.tg25.win 已上線「WAW SignalHub」；repo: signal-hub-standalone）
-- [x] **[Sidney]** 完成 Owner 後台「信號設定」選單入口整合
+- [x] **[Sing]** SignalHub 獨立站點建置（signal.tg25.win 已上線「WAW SignalHub」；repo: signal-hub-standalone）
+- [x] **[Sing]** 完成 Owner 後台「信號設定」選單入口整合
 - [x] **[Ina]** 生產資料庫 iotv9 執行 SignalHub Migration（5張表建立完成）
-- [ ] **[Sidney]** 跑通第一個完整樣板：店主建設定檔 → 腳位映射 → 統計規則 → ESP32 MQTT
+- [ ] **[Sing]** 跑通第一個完整樣板：店主建設定檔 → 腳位映射 → 統計規則 → ESP32 MQTT
 - [ ] **[HQ]** 對外開發者文件（WAW IoT ESP32 韌體規格、MQTT 格式、QoS）
 - [ ] **[HQ]** API 接入規格（OpenAPI 3.0 / PHP）
 - [ ] **[HQ]** 開源策略文件（MIT 2.0）

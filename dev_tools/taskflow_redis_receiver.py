@@ -59,7 +59,7 @@ AGENT_CWD_MAP = {
     ],
     "signalhub": [
         "/home/ubuntu/WaW/PROJECT/SignalHub",
-        "/home/ubuntu/WaW/PROJECT/Sidney",
+        "/home/ubuntu/WaW/PROJECT/Sing",
         "/home/ubuntu/SignalHub"
     ],
     "fio": [
@@ -90,7 +90,7 @@ ALIAS_MAP = {
     "ina": "infra",
     "allie": "alliance",
     "hubie": "ihub",
-    "sidney": "signalhub",
+    "sing": "signalhub",
     "kiosk": "fio",
     "iotkiosk_v0": "fio",
     "waws3": "coli",

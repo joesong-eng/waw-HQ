@@ -30,7 +30,7 @@
    - 遠端倉庫：`waw-business.git`
    - 部署方式：透過 `waw_ops.sh deploy sophie` 觸發遠端拉取與快取清理。
 
-2. **Sidney (SignalHub)**：
+2. **Sing (SignalHub)**：
    - 部署網域：`signal.tg25.win`
    - 遠端倉庫：`signal-hub-standalone.git`
    - 部署方式：透過 `waw_ops.sh deploy signalhub` 觸發遠端拉取。

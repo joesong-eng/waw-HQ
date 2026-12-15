@@ -4,7 +4,7 @@
 > **最後更新**：2026-09-10  
 > **狀態**：🔴 **唯一最高法典 (SSOT)** — 所有 Agent 必須以此文件為唯一準則，嚴禁在各自專案中另立平行規範文件。  
 > **維護者**：HQ 協調中心（brains/knowledge/ 唯一寫入權限）  
-> **適用範圍**：Firmware (Fio, Coli)、Infra (Ina)、SignalHub (Sidney)、iHub (Hubie)、Owner (Sophie)、Member (Mina)
+> **適用範圍**：Firmware (Fio, Coli)、Infra (Ina)、SignalHub (Sing)、iHub (Hubie)、Owner (Sophie)、Member (Mina)
 
 ---
 
@@ -12,7 +12,7 @@
 
 1. **唯一真理原則 (Single Source of Truth)**：
    - 本文件是 WAW 全系統 MQTT Topic 結構、萬用字元訂閱 (Wildcard)、QoS 等級、Retain 策略與 Payload 格式的唯一正本。
-   - 嚴禁任何 Agent（Fio, Coli, Ina, Sidney, Hubie 等）在 `PROJECT/` 任何子目錄下自立 MQTT 規範文件（例如 `MQTT_PROTOCOL.md`、`topics.md` 等）。
+   - 嚴禁任何 Agent（Fio, Coli, Ina, Sing, Hubie 等）在 `PROJECT/` 任何子目錄下自立 MQTT 規範文件（例如 `MQTT_PROTOCOL.md`、`topics.md` 等）。
    - 各專案若需引用，僅允許放置指向本文件之參照連結，嚴禁複製貼上或私自擴充定義。
 2. **主題新增與變更程序**：
    - 任何非本文件定義的 Topic 或 Action，一律視為「非法未授權主題」。

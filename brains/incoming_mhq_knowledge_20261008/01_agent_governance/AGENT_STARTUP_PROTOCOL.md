@@ -5,7 +5,7 @@
 > **最後更新**: 2026-09-06  
 > **狀態**: Active / Authoritative (權威標準)  
 > **維護者**: HQ  
-> **適用範圍**: 所有 Agent (Sophie, Mina, Ina, Allie, Hubie, Fio, Coli, Sidney)
+> **適用範圍**: 所有 Agent (Sophie, Mina, Ina, Allie, Hubie, Fio, Coli, Sing)
 
 ---
 

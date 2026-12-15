@@ -9,7 +9,7 @@
 
 ## 📋 執行背景
 
-2026-09-06 發現 Sidney (SignalHub Agent) 在執行任務時出現嚴重的「環境認知真空」問題：
+2026-09-06 發現 Sing (SignalHub Agent) 在執行任務時出現嚴重的「環境認知真空」問題：
 
 ```bash
 ssh root@129.153.116.174 'mysql -u root -pRUQxp84NnQYf47Ec iotv9 << "EOSQL"
@@ -89,7 +89,7 @@ ssh root@129.153.116.174 'mysql -u root -pRUQxp84NnQYf47Ec iotv9 << "EOSQL"
 
 | Agent | 專案目錄 | 重構內容 |
 |-------|---------|---------|
-| **Sidney** | `PROJECT/SignalHub` | 新增完整環境卡：`yd174`, `/www/wwwroot/signal.tg25.win`, 明確 DB 位於 `infra` |
+| **Sing** | `PROJECT/SignalHub` | 新增完整環境卡：`yd174`, `/www/wwwroot/signal.tg25.win`, 明確 DB 位於 `infra` |
 | **Sophie** | `PROJECT/Owner` | 清理過期路徑，注入 `yd174` 環境卡 |
 | **Mina** | `PROJECT/Member` | 補齊身分與環境卡：`yd177`, `/www/wwwroot/win.tg25.win` |
 | **Ina** | `PROJECT/Infra` | 補齊 Central DB 職責，標明 `infra` 為唯一 DB 規劃者 |
@@ -106,7 +106,7 @@ ssh root@129.153.116.174 'mysql -u root -pRUQxp84NnQYf47Ec iotv9 << "EOSQL"
 
 #### 4.1 升級 AGENT_STARTUP_PROTOCOL.md (v2.2.0)
 
-- 新增 Sidney 適用範圍（共 8 位 Agent）
+- 新增 Sing 適用範圍（共 8 位 Agent）
 - 將「步驟 1：環境識別」強制升級為「環境識別與載入系統常識」
 - 要求 Agent 必須主動閱讀所屬 `AGENTS.md` 與 `VPS_TOPOLOGY_CARD.md`
 
@@ -172,7 +172,7 @@ if [ -f package.json ]; then pnpm install && pnpm build; fi && php artisan migra
 - 說明版本控制的 5 大好處
 
 **影響 Agent**：
-- Sidney (SignalHub)
+- Sing (SignalHub)
 - Sophie (Owner)
 - Mina (Member)
 - Allie (Alliance)

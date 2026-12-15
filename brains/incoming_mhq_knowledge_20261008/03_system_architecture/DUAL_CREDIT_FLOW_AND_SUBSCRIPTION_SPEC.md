@@ -3,7 +3,7 @@
 
 > **版本**：v1.1（修正傳統機台現場開分閉環與手機遠端開分邊界）  
 > **主管單位**：WAW HQ (協調中心)  
-> **關聯 Agent**：Sidney (SignalHub), Sophie (Owner), Coli (IOTwawS3 韌體), Ina (Infra)  
+> **關聯 Agent**：Sing (SignalHub), Sophie (Owner), Coli (IOTwawS3 韌體), Ina (Infra)  
 > **發布日期**：2026-09-16  
 > **狀態**：HQ 定案歸檔 (唯讀知識庫)
 
@@ -130,7 +130,7 @@
 
 ## 5. 後續各 Agent 任務分工邊界
 
-1. **Sidney (SignalHub)**：
+1. **Sing (SignalHub)**：
    - 負責形態 A（電腦型）：在 Webhook 派發 Job 增加 `device.subscription_status === 'active'` 檢查。
 2. **Sophie (Owner) & Mina (Member)**：
    - 負責形態 B（機板型）：在掃碼開分 API 中檢查機台訂閱狀態；若非 `active` 則直接拒絕遠端開分，不下發 UO 指令。

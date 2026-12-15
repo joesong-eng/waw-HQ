@@ -32,7 +32,7 @@ Ina 實測後進一步發現：
 
 ## 3. 修訂後執行順序
 
-### 步驟 1：Sophie + Sidney 並行改代碼（不依賴 DB 變更）
+### 步驟 1：Sophie + Sing 並行改代碼（不依賴 DB 變更）
 
 #### Sophie (Owner) — 清理 OwnerSubscription 引用
 1. 刪除或改寫 app/Models/OwnerSubscription.php
@@ -42,7 +42,7 @@ Ina 實測後進一步發現：
 5. NotificationService.php + Events 改用 Subscription
 6. 部署到遠端
 
-#### Sidney (SignalHub) — 切換 Model
+#### Sing (SignalHub) — 切換 Model
 1. 刪除 app/Models/OwnerSubscription.php
 2. 新增 app/Models/Subscription.php（指向 subscriptions 表）
 3. EnsureSubscriptionActive middleware 改用 Subscription
@@ -52,7 +52,7 @@ Ina 實測後進一步發現：
 
 ### 步驟 2：Ina 確認代碼去引用完成後執行 DROP
 
-1. 確認 Sophie + Sidney 已部署且站點正常
+1. 確認 Sophie + Sing 已部署且站點正常
 2. DROP TABLE owner_subscriptions（僅此一表）
 3. 不 DROP subscription_audit_logs（保留）
 

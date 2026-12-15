@@ -118,7 +118,7 @@ Agent 在**其專案目錄**內執行（見下方對照表），完成後：
 | Hubie | `PROJECT/iHub` | Android APK |
 | Fio | `PROJECT/IOTkiosk_v0` | 兌幣卡韌體 |
 | Coli | `PROJECT/IOTwawS3` | 遊戲採集卡韌體 |
-| Sidney | `PROJECT/SignalHub` | 信號中心與開放標準 |
+| Sing | `PROJECT/SignalHub` | 信號中心與開放標準 |
 
 ---
 

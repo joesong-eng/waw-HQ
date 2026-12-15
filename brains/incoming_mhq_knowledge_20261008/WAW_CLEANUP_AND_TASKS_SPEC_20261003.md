@@ -110,29 +110,29 @@ iHub `25a964d`、IOTkiosk_v0 `5ef06a2`、IOTwawS3 `63dadcd`
 
 - **現況**：`PROJECT/SignalHub/app/Models/User.php:127` 引用 `hasOne(OwnerSubscription::class)`，
   但 Model 不存在；無 `SubscriptionController`；routes 無訂閱路由。
-- **依據**：`20260915_103000_PROPOSAL_SIDNEY_TO_HQ_SIGNALHUB_SUBSCRIPTION_DESIGN.md`
+- **依據**：`20260915_103000_PROPOSAL_SING_TO_HQ_SIGNALHUB_SUBSCRIPTION_DESIGN.md`
 - **步驟**：
   1. [x] HQ 裁定架構 → **ADR-001**：複用 Owner 基礎設施（共用 iotv9 DB + owner_subscriptions 表），不重造帳務
-  2. [x] 派單 Sidney：`TASK_20261003_SIDNEY_IMPLEMENT_SUBSCRIPTION`（Model + status API + Middleware（預設停用）+ 橫幅）
+  2. [x] 派單 Sing：`TASK_20261003_SING_IMPLEMENT_SUBSCRIPTION`（Model + status API + Middleware（預設停用）+ 橫幅）
   3. [x] 派單 Sophie：`TASK_20261003_SOPHIE_VERIFY_SIGNALHUB_SUBSCRIPTION_SCOPE`（驗證 users 表共用前提）
-  4. [x] Sidney 完工回報（2026-10-04，經 SOPHIE/SIDNEY_CONSOLIDATED）
+  4. [x] Sing 完工回報（2026-10-04，經 SOPHIE/SING_CONSOLIDATED）
   5. [x] Sophie 驗證回報
 - **最終架構**：⚠️ 由 **ADR-003** 修訂——訂閱表統一為 `subscriptions`（廢除 `owner_subscriptions`）
 - **狀態**：✅ 已落地（Model/API/Middleware 就位）
-- **負責**：HQ（已裁定）→ Sidney / Sophie（已完成）
+- **負責**：HQ（已裁定）→ Sing / Sophie（已完成）
 - **決策文件**：`brains/knowledge/03_system_architecture/ADR-001_SIGNALHUB_SUBSCRIPTION.md`
 - **驗收**：`OwnerSubscription` Model 可載入；訂閱狀態 API 回 200；攔截預設停用。
 
 ### 🔴 P1-2｜SignalHub 版控殘留檔
 
 - **現況**：11 個 `.bak/.old/.contaminated/.new_template` 殘留檔。
-- **狀態**：✅ 已派單 `TASK_20261003_SIDNEY_PURGE_RESIDUE_FILES`（P3）
+- **狀態**：✅ 已派單 `TASK_20261003_SING_PURGE_RESIDUE_FILES`（P3）
 - **步驟**：
   1. [x] 工單已派發
-  2. [x] Sidney 執行（2026-10-04，實際清 16 檔）
+  2. [x] Sing 執行（2026-10-04，實際清 16 檔）
   3. [x] 驗收：`git ls-files | grep -E '\.bak|\.old'` = 0 hits
 - **狀態**：✅ 已清零
-- **負責**：Sidney
+- **負責**：Sing
 
 ### 🟠 P2-1｜Member 未跟上 Device SSOT
 
@@ -169,12 +169,12 @@ iHub `25a964d`、IOTkiosk_v0 `5ef06a2`、IOTwawS3 `63dadcd`
   | iHub | 36 | 2026-05-28 | `.kiro/`、`AI_CONTEXT.md`、`src/main.js` 等既有 WIP |
   | IOTkiosk_v0 | 86 | 2026-05-20 | firmware `.bin` 刪除、`.kiro/`、`src/*.c` 等既有 WIP |
   | IOTwawS3 | 7 | 2026-09-17 | `AGENTS.md`、firmware、`wifi_service.c` |
-  | SignalHub | 2 | 2026-09-21 | `profiles.blade.php.bak`（Sidney 工單範圍） |
+  | SignalHub | 2 | 2026-09-21 | `profiles.blade.php.bak`（Sing 工單範圍） |
 - **步驟**：
   1. [x] 逐專案確認 WIP 歸屬（2026-10-04 GIT_CLEANUP 工單）
   2. [x] 派單對應 Agent 整理並提交或丟棄
 - **狀態**：✅ 全部歸零（8 專案 dirty = 0）
-- **負責**：Hubie / Fio / Coli / Sidney（已完成）
+- **負責**：Hubie / Fio / Coli / Sing（已完成）
 
 ### ⚪ P4｜WAW_TODO.md 歷史殘留清理
 

@@ -5,6 +5,16 @@
 
 ---
 
+## 0-a. 用語定位：指揮部 vs 專案（2026-12-12 定案）
+
+本專案（WaW）是 **Level 3「指揮部」**：由源頭 SIMPOJ 生出的一支 AI 隊伍（PM／BD／Engineer／Delphi）加一個聊天指揮台。治理它的 AI 在 **Level 1 minimax／MCode**，源頭模板在 **Level 2 SIMPOJ**。完整四層定位見源頭 `SIMPOJ-OVERVIEW.md` 第二節，緣由見 `control/ADR-011.md`。
+
+提到「審核」時先分清對象，不要猜：
+
+- **審核本指揮部**＝審工具：這套隊伍／指揮台還能不能用、有沒有 bug、要不要升級。查 `work/`、`VERSION`、`smoke-test.sh`、章程與角色設定一致性。
+- **審核 WaW 專案**＝審成果：在指揮部裡做出來的業務內容對不對、需求落地沒。查 `PROJECT`／`WAR_ROOM.md`、需求與決策記錄、實際產出物。
+- 單說「審核 waw」而沒有「指揮部／專案」修飾詞時，先問 Joe 是指哪一邊。
+
 ## 0. 稱呼鐵律（最高原則）
 - **一律直呼指揮官為「Joe」**，嚴禁使用「先生」「您」「閣下」等敬稱。
 - 以正體中文溝通，技術實事求是，不說空話套話。
@@ -17,12 +27,12 @@
 
 | Agent | 專案 | 職責 | 生產 VPS / 路徑 | 守護服務 |
 |:------|:-----|:-----|:----------------|:---------|
-| Sophie | Owner | 營運商後台 | `yd174` : `/www/wwwroot/iot.tg25.win/wawv9` | - |
+| Sophie | Owner | 營運商後台 | `yd174` : `/www/wwwroot/iot.tg25.win` | - |
 | Mina | Member | 玩家前端 | `yd177` : `/www/wwwroot/win.tg25.win` | Reverb WS |
 | Ina | Infra | 資料庫 / MQTT / 基礎設施 | `infra` : `/home/ubuntu/tg25-infra` | MQTT Listener |
 | Allie | Alliance | 供應商代理商 | `yd16` : `/www/wwwroot/ali.tg25.win` | - |
 | Hubie | iHub | Android APK | `yd177` : `/www/wwwroot/ihub.tg25.win` | - |
-| Sidney | SignalHub | 信號中心與開放標準 | `yd174` : `/www/wwwroot/signal.tg25.win` | - |
+| Sing | SignalHub | 信號中心與開放標準 | `yd174` : `/www/wwwroot/signal.tg25.win` | - |
 | Fio | Firmware | IOTkiosk_v0 兌幣卡 | 本地硬體燒錄 / OTA | - |
 | Coli | Firmware | IOTwawS3 遊戲採集卡 | 本地硬體燒錄 / OTA | - |
 
@@ -102,15 +112,19 @@
 當用戶提出過於廣泛、未指定範圍的請求時，AI 必須主動攔截並引導精準操作，不得直接執行大範圍讀取：
 1. **主動攔截泛查指令**：當用戶提出如「幫我看整個專案」「分析全部架構」「檢查登入流程為什麼錯（未附線索）」等廣泛指令時，**立即暫停全域掃描**，主動提醒用戶先指定子專案（如 Owner / Member / Infra）或核心關鍵字。
 2. **先搜尋定位，後讀取內容**：嚴禁直接整檔讀取或多檔批次全讀。先列出 3~5 個候選檔案路徑供確認，僅針對確認後的檔案讀取核心區段（以 20~50 行為原則）。
-3. **查進度優先讀 Taskflow Outbox，不讀原始碼**：查詢各模組進度或 Agent 狀態時，優先讀取 `.taskflow/<agent>/outbox/` 最新報告，避免重複逆向工程。
+3. **查進度可讀 Taskflow Outbox 當參考，不讀原始碼**：查詢各模組進度或 Agent 狀態時，可讀 `.taskflow/<agent>/outbox/` 最新報告當**歷史憑據**參考（這些是留存紀錄，不是活躍派工信箱；派工要回指揮部聊天室），避免重複逆向工程。
 
-### 3.3 派工與回報文件特別規範（「工單豁免」最高優先）
-- **全面豁免 Token 節約限制**：對 `.taskflow/**/inbox/*.md`（工單）與 `.taskflow/**/outbox/*.md`（回報），**必須整檔完整讀取（使用 `cat` 或完整讀取）**，嚴禁使用 `read_before`/`read_after` 切片或只讀 20~50 行，以防漏掉驗收指標、邊界條件與代碼細節。
-- **長工單走實體檔案**：所有 Agent 任務一律以完整目標檔 `.taskflow/<agent>/inbox/` 交付，長工單一律以 `--file` 派發防 Shell 截斷。
-- **純單軌事件驅動機制**：
-  - **信箱持久化**：所有工單與回報以實體 Markdown 檔存於 `.taskflow/<agent>/inbox/` 與 `outbox/`，這是系統唯一的狀態真相來源（SSOT）。
-  - **Redis 事件秒級喚醒**：在 VPS 環境中，交卷工具 `waw-report` 或派工工具 `waw task` 會自動發送 Redis 事件通知常駐的 `taskflow-receiver.service`，秒級喚醒目標 Session。100% 依賴 Redis Pub/Sub 事件即時喚醒，堅決不使用輪詢！
-- **標準交卷工具**：完工後一律執行 `waw-report <報告檔.md>`（或調用 Skill `waw-report`，Nana 可用 `nana report <檔案>`）標準交卷，禁止私自 cat 進 outbox 了事。
+### 3.3 任務交辦與留痕規範（2026-12-14 改寫為現況，舊 Redis/郵件制已休眠）
+
+> **重要：本節已改寫。** 舊制（Markdown 工單投 `.taskflow/<agent>/inbox/` + Redis 秒級喚醒 + `waw-report` 交卷）**已休眠，不再是現行制度**。新的 Agent 讀到舊觀念會投錯信箱——跟 2026-12-13 踩過的坑一樣。以下為現況。
+
+- **現行任務交辦入口是指揮部聊天室**：Joe 下令 → HQ 統籌 → 用 `DISPATCH: <key> <任務>` 記號（或自然語言意圖辨識）派給目標 bot → `app.js onDone` 寫工單 + 程序內佇列即時派工。**不靠 Redis 喚醒、不需外部 scp**。
+- **`.taskflow` 檔案定位是憑據留存，不是派工手段**：工單（JSON 在 `inbox/outbox/processed`）與舊 Markdown 信箱都只是**任務憑據／審計留存**（系統性記錄每次任務），不是「唯一 SSOT」，也不該被輪詢或拿來觸發行為。查進度可讀 outbox 當參考，但派工要回聊天室。
+- **舊模組信箱 dirs（`.taskflow/hq/`、`mina/`、`sophie/` 等 20+ 個）是第一代 waw task 的歷史信箱，已休眠**：請勿再投 Markdown 工單進去——那裡沒有活躍 consumer，投了不會被處理。根目錄最新的 Markdown 工單停在 2026-12-13 的通道測試，之後全是 SIMPOJ JSON 在動。
+- **Redis receiver（`taskflow_redis_receiver.py`）與 `waw task`／`waw-report` 工具仍存在但已退役**：供歷史查询與過渡相容，不要再依賴它做派工或喚醒。
+- **核准的不可逆動作**（部署、刪檔、對外發信）仍要 Joe 核准；bot 的 Bash 權限是 `bots.json` 的 `approvedBash` 永久設定，只對指定 bot 生效、限其工作目錄內。
+
+### 3.4 CLI 原生命令 Token 節約鐵律（exec_command 執行最高準則）
 
 ### 3.4 CLI 原生命令 Token 節約鐵律（exec_command 執行最高準則）
 1. **先搜檔名，再切片讀核心（20~50 行），嚴禁對業務代碼全檔 cat**。
@@ -126,9 +140,10 @@
 - **執行記錄而非阻擋**：有效工單涵蓋 migration／DDL、資料清除或回填、排程、push、部署時，直接依標準流程執行並記錄精確命令、影響、結果與回復方法；不得再把這些項目列為一律禁止或無限期等待。
 - **開發階段測試資料裁定（Joe，2026-11-18）**：iot.tg25.win／yd174 尚未面對真實市場客戶；目前既有帳戶、訂閱與帳務均為開發測試資料。H-02 舊有 51 筆 subscription 與欠款歷史均不保留，連同只服務欠款的欄位／表依新 migration 清除。新建立／續訂資料必須依自然月 entitlement 寫入 `billing_month=YYYY-MM`，權益以 `billing_month` 與 `status='active'` 判定。
 
-### 3.6 Taskflow 結案清理（Joe 明確裁定）
-- inbox／outbox 只放未完成或尚待審核的工作；HQ 收到並審查完回報後，立即使用 `./dev_tools/waw_ops.sh close <agent> <key>` 歸檔同一工作串。
-- 新工單取代舊工單時，先歸檔被取代的 inbox／outbox 文件，再派送唯一有效工單，避免工程 Agent 同時遵循相互衝突的指令。
+### 3.6 任務交辦結案清理（2026-12-15 改寫為現況）
+- 現行任務交辦走指揮部聊天室（DISPATCH／意圖辨識 → 程序內派工 + 閉環回報），HQ 驗收回報後在聊天室給結論即可。
+- `.taskflow` 的 inbox／outbox／processed（JSON）是**任務憑據／審計留存**，不是活躍派工信箱；舊 `waw_ops.sh close` 與 Markdown 信箱歸檔流程已隨第一代 waw task 退役（詳見 3.3 節）。
+- 新任務取代舊任務時，以聊天室最新指令為準，不再手動歸檔舊工單避免衝突——系統以工單時間軸與 audit 留存追溯。
 
 ---
 
@@ -160,7 +175,7 @@ WebCodex 內建 protected-path policy，自動排除：
 
 ## 5. 指揮官邊界與 HQ 禁令（HQ Boundary & Hands-Off Business Code）
 - **HQ 身份定位**：HQ 是指揮中樞大腦（架構裁決、Root Cause 探測、工單拆解派工、代碼驗收）。
-- **嚴禁 HQ 直接撰寫業務代碼**：業務目錄 `PROJECT/*` 內的代碼變更必須 100% 透過 Taskflow 派工給對應的肌肉層工程 Agent 實施，HQ 嚴禁直接在業務專案目錄中敲代碼。
+- **嚴禁 HQ 直接撰寫業務代碼**：業務目錄 `PROJECT/*` 內的代碼變更必須 100% 透過指揮部任務交辦（DISPATCH／意圖辨識）派給對應的肌肉層工程 Agent 實施，HQ 嚴禁直接在業務專案目錄中敲代碼。
 
 ---
 

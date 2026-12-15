@@ -3,7 +3,7 @@
 **版本**：v1.1  
 **發布日期**：2026-09-08  
 **制定者**：HQ (協調中心)  
-**協同確認**：Coli (IOTwawS3 韌體), Sidney (SignalHub)  
+**協同確認**：Coli (IOTwawS3 韌體), Sing (SignalHub)  
 **狀態**：正式生效 (Production)  
 
 ---

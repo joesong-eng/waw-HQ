@@ -3,7 +3,7 @@
 - **文檔編號**: WAW-DOC-SIG-20260908-01
 - **負責角色**: HQ (協調中心)
 - **測試目標系統**: SignalHub (https://signal.tg25.win)
-- **受測 Agent**: Sidney (SignalHub Lead)
+- **受測 Agent**: Sing (SignalHub Lead)
 - **硬體協同**: Allie (硬體供應商 - 硬體出貨), Coli (ESP32-S3 採集卡信號)
 - **業主角色**: 老李 (Owner, owner_id: 11, 帳號 ttest@tg25.win)
 - **生成日期**: 2026-09-08
@@ -13,7 +13,7 @@
 
 ## 一、 測試背景與目標
 
-Sidney 已完成 SignalHub 的功能收斂與線上部署（最新里程碑 Commit 4e6a5fc / Git Tag milestone-v1.2-signalhub-ui-audit-complete）。
+Sing 已完成 SignalHub 的功能收斂與線上部署（最新里程碑 Commit 4e6a5fc / Git Tag milestone-v1.2-signalhub-ui-audit-complete）。
 為了確保生產環境對接的穩定性、排版大字清晰、帳務安全防呆，以及業務流程的無縫閉環，HQ 設計本測試規範。
 
 ### 核心目標：

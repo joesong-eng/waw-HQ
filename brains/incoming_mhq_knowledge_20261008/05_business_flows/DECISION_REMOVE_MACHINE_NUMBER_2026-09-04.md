@@ -2,7 +2,7 @@
 
 **日期**：2026-09-04  
 **決策者**：HQ + Joe  
-**影響範圍**：SignalHub (Sidney) + IOTwawS3 (Coli)
+**影響範圍**：SignalHub (Sing) + IOTwawS3 (Coli)
 
 ---
 
@@ -77,7 +77,7 @@
 
 ## 實施方案
 
-### SignalHub (Sidney)
+### SignalHub (Sing)
 1. ✅ 移除 `devices.machine_number` 和 `devices.machine_name` 欄位
 2. ✅ 移除 `signal_profiles.machine_number` 和 `signal_profiles.machine_name` 欄位
 3. ✅ 保留 `signal_profiles.serial_enabled` 和 `signal_webhook_deliveries.cleared_points`

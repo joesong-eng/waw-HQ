@@ -130,7 +130,7 @@
       }
     },
     "signalhub": {
-      "name": "Sidney",
+      "name": "Sing",
       "module": "signalhub",
       "title": "訊號中繼服務",
       "ssh_host": "yd174",

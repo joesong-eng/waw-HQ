@@ -18,7 +18,7 @@ WAW (wawIoT) 是一套軟硬體高度整合的遊藝場/街機與物聯網點數
 
 | 主機 SSH 別名 | 實體 IP 位址 | SSH 端口 | 使用者 | 憑證路徑 | 負責 Agent | 託管站點 / 核心服務 | 伺服器實體目錄 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`yd174`**<br>(別名: `v9`, `Owner`, `blc`) | 129.153.116.174 | 39022 | ubuntu | `~/.ssh/id_rsa` | **Sophie**<br>**Sidney** | • **Owner 營運後台** (`iot.tg25.win`)<br>• **SignalHub 信號中心** (`signal.tg25.win`) | `/www/wwwroot/iot.tg25.win`<br>`/www/wwwroot/signal.tg25.win` |
+| **`yd174`**<br>(別名: `v9`, `Owner`, `blc`) | 129.153.116.174 | 39022 | ubuntu | `~/.ssh/id_rsa` | **Sophie**<br>**Sing** | • **Owner 營運後台** (`iot.tg25.win`)<br>• **SignalHub 信號中心** (`signal.tg25.win`) | `/www/wwwroot/iot.tg25.win`<br>`/www/wwwroot/signal.tg25.win` |
 | **`yd177`**<br>(別名: `mina`, `ihub`, `yd47`) | 129.146.103.177 | 39022 | ubuntu | `~/.ssh/id_rsa` | **Mina**<br>**Hubie** | • **Member 會員前端** (`win.tg25.win`)<br>• **iHub 平板 API** (`ihub.tg25.win`) | `/www/wwwroot/win.tg25.win`<br>`/www/wwwroot/ihub.tg25.win` |
 | **`yd16`**<br>(別名: `alliance`) | 137.131.50.16 | 39022 | ubuntu | `~/.ssh/id_rsa` | **Allie** | • **Alliance 聯盟/燒錄後台** (`ali.tg25.win`) | `/www/wwwroot/ali.tg25.win` |
 | **`infra`**<br>(別名: `db`) | 141.148.165.50 | 39022 | ubuntu | `~/.ssh/id_rsa` | **Ina** | • **Central MySQL (`iotv9`)**<br>• **MQTT Broker (Mosquitto TLS)**<br>• MQTT 信號監聽器 (Daemon) | `/home/ubuntu/tg25-infra` |
@@ -86,7 +86,7 @@ WAW (wawIoT) 是一套軟硬體高度整合的遊藝場/街機與物聯網點數
 在理解 WAW 架構時，**最致命的錯誤**就是混淆「電腦型網路遊戲機」與「傳統單機投幣機」。兩者在硬體定位、信號意義與金流邏輯上完全不同：
 
 ### 3.1 模型 A：電腦型聯網遊戲機 (PC-Based Online Game Machine)
-- **代表專案**：`SignalHub` (Sidney) + `IOTwawS3` (Coli)
+- **代表專案**：`SignalHub` (Sing) + `IOTwawS3` (Coli)
 - **機台架構**：遊戲運行於專用電腦（PC 主機），機台內部的點數增減、遊戲規則、賠率與清算**100% 由遊戲商後端伺服器控制**。
 - **採集卡定位**：**透明邊緣中繼器 (Transparent Relay)**。採集卡**絕不介入**遊戲業務邏輯，不換算點數，不修改機台記憶體。
 - **兩條完全獨立的信號通道**：

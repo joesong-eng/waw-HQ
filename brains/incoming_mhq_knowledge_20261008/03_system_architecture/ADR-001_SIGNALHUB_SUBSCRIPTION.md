@@ -7,14 +7,14 @@
 > **⚠️ 後續**：2026-10-04 Joe 裁定 ADR-003，將訂閱表統一為 `subscriptions`，廢除 `owner_subscriptions`。
 > 本 ADR 的「複用 Owner 訂閱基礎設施」方向仍成立，但「以 `owner_subscriptions` 為 SSOT」的決策一已被取代。
 > **現行權威**：`ADR-003_SUBSCRIPTION_TABLE_UNIFICATION.md`
-> **關聯提案**：`20260915_103000_PROPOSAL_SIDNEY_TO_HQ_SIGNALHUB_SUBSCRIPTION_DESIGN.md`
+> **關聯提案**：`20260915_103000_PROPOSAL_SING_TO_HQ_SIGNALHUB_SUBSCRIPTION_DESIGN.md`
 > **關聯 SPEC**：`WAW_CLEANUP_AND_TASKS_SPEC_20261003.md` P1-1
 
 ---
 
 ## 1. 背景
 
-Sidney 於 2026-09-15 提報 SignalHub 完全沒有訂閱機制，並列出 Q1–Q8 待 HQ 裁定。
+Sing 於 2026-09-15 提報 SignalHub 完全沒有訂閱機制，並列出 Q1–Q8 待 HQ 裁定。
 經 HQ 盤點，確認以下**架構事實**：
 
 | # | 事實 | 證據 |
@@ -67,7 +67,7 @@ last_payment_ref, timestamps
 
 **不建**：SubscriptionController（完整 CRUD）、帳務流程、繳費審核（這些屬 Owner）。
 
-### 決策三：攔截點策略（依 Sidney 提案 2.3）
+### 決策三：攔截點策略（依 Sing 提案 2.3）
 
 | 攔截點 | 過期後行為 |
 |:---|:---|
@@ -88,7 +88,7 @@ last_payment_ref, timestamps
 | 續費提醒 | 到期前 7 / 3 / 1 天 | config 現值 |
 | 帳務流程 | 沿用 Owner「上傳繳費證明 → 管理員審核」 | 不重造 |
 
-### 決策五：上線時機（依 Sidney 建議）
+### 決策五：上線時機（依 Sing 建議）
 
 - **短期（現在）**：**不啟用**攔截（SignalHub 仍在技術測試，小猴團隊串接 webhook 中）
 - **中期（核心功能穩定後）**：補 Model + status API + 橫幅
@@ -103,9 +103,9 @@ last_payment_ref, timestamps
 
 | 任務 | 負責 | 內容 |
 |:---|:---|:---|
-| SH-1 | **Sidney** | 建 `OwnerSubscription` Model（複用既有表）|
-| SH-2 | **Sidney** | 建 `EnsureSubscriptionActive` Middleware（預設停用）+ 訂閱狀態 API |
-| SH-3 | **Sidney** | 前端過期橫幅 + 攔截點套用 |
+| SH-1 | **Sing** | 建 `OwnerSubscription` Model（複用既有表）|
+| SH-2 | **Sing** | 建 `EnsureSubscriptionActive` Middleware（預設停用）+ 訂閱狀態 API |
+| SH-3 | **Sing** | 前端過期橫幅 + 攔截點套用 |
 | SH-4 | **Sophie** | 確認 Owner 端訂閱可涵蓋 SignalHub owner（users 表共用驗證）|
 
 ---

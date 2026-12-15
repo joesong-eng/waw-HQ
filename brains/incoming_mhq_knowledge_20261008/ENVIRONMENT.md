@@ -47,7 +47,7 @@
 | **Mina** | member | yd177 | /www/wwwroot/win.tg25.win | Laravel | win.tg25.win | reverb |
 | **Allie** | alliance | yd16 | /www/wwwroot/ali.tg25.win | Laravel | ali.tg25.win | - |
 | **Hubie** | ihub | yd177 | /www/wwwroot/ihub.tg25.win | Node.js | ihub.tg25.win | - |
-| **Sidney** | signalhub, signal | yd174 | /www/wwwroot/signal.tg25.win | Laravel | signal.tg25.win | - |
+| **Sing** | signalhub, signal | yd174 | /www/wwwroot/signal.tg25.win | Laravel | signal.tg25.win | - |
 | **Ina** | infra | infra | /home/ubuntu/tg25-infra | Python | - | mqtt-listener |
 | **Fio** | kiosk, iotkiosk_v0 | - | - | - | - | - |
 | **Coli** | waws3, iotwaws3 | - | - | - | - | - |
@@ -71,7 +71,7 @@
 │   ├── Member/             # Mina - Member 專案
 │   ├── Alliance/           # Allie - Alliance 專案
 │   ├── iHub/               # Hubie - iHub 專案
-│   ├── SignalHub/          # Sidney - SignalHub 專案
+│   ├── SignalHub/          # Sing - SignalHub 專案
 │   ├── Infra/              # Ina - Infra 服務
 │   ├── IOTkiosk_v0/        # Fio - Kiosk 專案
 │   └── IOTwawS3/           # Coli - WaW S3 專案
@@ -221,8 +221,8 @@ remote <server> "<command>"                 # 遠端執行
 ├── fio/outbox/        # Fio 回報
 ├── coli/inbox/        # Coli 收件箱
 ├── coli/outbox/       # Coli 回報
-├── signalhub/inbox/      # Sidney 收件箱
-├── signalhub/outbox/     # Sidney 回報
+├── signalhub/inbox/      # Sing 收件箱
+├── signalhub/outbox/     # Sing 回報
 ├── archive/           # 封存區
 └── task_flow.log      # 派工日誌
 ```

@@ -45,7 +45,7 @@
 | **Owner** | Sophie | 營運商後台 | **43** | 18 | 10 | 15 | `OWN-001` ~ `OWN-043` |
 | **Member** | Mina | 玩家前端 (Vue+Blade) | **14** | 9 | 3 | 2 | `MEM-001` ~ `MEM-014` |
 | **Alliance** | Allie | 供應商/代理商平台 | **27** | 27 | 0 | 0 | `ALL-001` ~ `ALL-027` |
-| **SignalHub** | Sidney | 信號中心與開放標準 | **12** | 12 | 0 | 0 | `SIG-001` ~ `SIG-012` |
+| **SignalHub** | Sing | 信號中心與開放標準 | **12** | 12 | 0 | 0 | `SIG-001` ~ `SIG-012` |
 | **iHub** | Hubie | 兌幣機 SPA / WebView | **12** | 6 | 4 | 2 | `HUB-001` ~ `HUB-012` |
 | **全站總計** | **5 位 Agent** | **全站總平台** | **108 頁** | **72 頁 (66.7%)** | **17 頁 (15.7%)** | **19 頁 (17.6%)** | **108 個標準編號** |
 
@@ -58,7 +58,7 @@
   |-- Step 1.1: Sophie (Owner)     --> [x] 43 頁完成
   |-- Step 1.2: Mina (Member)       --> [x] 14 頁完成
   |-- Step 1.3: Allie (Alliance)    --> [x] 27 頁完成
-  |-- Step 1.4: Sidney (SignalHub)  --> [x] 12 頁完成
+  |-- Step 1.4: Sing (SignalHub)  --> [x] 12 頁完成
   `-- Step 1.5: Hubie (iHub)        --> [x] 12 頁完成
                     |
                     v
@@ -170,7 +170,7 @@
 | ALL-026 | 操作日誌 | `GET /logs` | `resources/views/logs/index.blade.php` | 操作日誌、動作類型篩選 | 待整頓 | ⏳ 待排程 |
 | ALL-027 | 個人資料 | `GET /profile` | `resources/views/profile/index.blade.php` | 個人資料、密碼修改 | 待整頓 | ⏳ 待排程 |
 
-### 4.4 SignalHub 系統 (12 頁 - 負責人: Sidney)
+### 4.4 SignalHub 系統 (12 頁 - 負責人: Sing)
 | 編號 | 頁面名稱 | 路由 (Route) | 視圖檔案路徑 | 主要功能 | 現況 | 整修狀態 |
 |:---|:---|:---|:---|:---|:---:|:---:|
 | SIG-001 | 登入頁 | `GET /login` | `resources/views/signal/auth/login-simple.blade.php` | 帳密登入入口 | 待整頓 | ⏳ 待排程 |
@@ -214,17 +214,17 @@
 | 1 | **OWN-001** | Sophie | 營運商後台安全登入 | 營運商門戶首頁，修復 standalone 與 layout 對齊 |
 | 2 | **MEM-007** | Mina | 遊戲機台遊玩頁 | 玩家核心遊玩金流頁面，體驗第一線 |
 | 3 | **ALL-002** | Allie | 聯盟總覽儀表板 | 代理商日常核心入口，數據密度最高 |
-| 4 | **SIG-004** | Sidney | 機台管理 (Profiles) | 信號中心主控頁，Profile 配置入口 |
+| 4 | **SIG-004** | Sing | 機台管理 (Profiles) | 信號中心主控頁，Profile 配置入口 |
 | 5 | **HUB-003** | Hubie | 會員入金互動畫面 | 玩家線下投幣最長停留介面 |
 | 6 | **OWN-031** | Sophie | 警報中心 | 運維核心監控，拔除舊式 @push scripts |
 | 7 | **MEM-002** | Mina | 玩家儀表板/大廳 | 玩家登入後第一大廳，餘額與導航門面 |
 | 8 | **ALL-005** | Allie | 訂單詳情 | 訂單狀態機與設備綁定核心操作點 |
-| 9 | **SIG-005** | Sidney | 腳位映射設定 | USS 開放標準配置頁，採集卡技術樞紐 |
+| 9 | **SIG-005** | Sing | 腳位映射設定 | USS 開放標準配置頁，採集卡技術樞紐 |
 | 10 | **HUB-002** | Hubie | QR 掃碼配對畫面 | 玩家進入兌幣流程第一視覺接觸 | ✅ 已完成 (Commit 4b2eeb3) |
 | 11 | **OWN-005** | Sophie | 權限管理 | 系統權限與角色指派安全核心 | ✅ 已完成 (Commit 6a57109) |
 | 12 | **MEM-005** | Mina | 儲值機兌換流程 | 紙鈔入金動畫與 Escrow 信任感建立 | ✅ 已完成 (Commit 5102895) |
 | 13 | **ALL-003** | Allie | 訂單列表 | 代理商高頻搜尋、篩選與批次操作 | ✅ 已完成 (Commit 06e9a28) |
-| 14 | **SIG-009** | Sidney | 開洗分紀錄 | 運維高頻監控、信號投遞與重試 | ✅ 已完成 (Commit 27c2525) |
+| 14 | **SIG-009** | Sing | 開洗分紀錄 | 運維高頻監控、信號投遞與重試 | ✅ 已完成 (Commit 27c2525) |
 | 15 | **HUB-005** | Hubie | Escrow 確認 Modal | 入金金額確認與決策防護介面 | ✅ 已完成 (Commit 3377af2) |
 
 ---
@@ -276,14 +276,14 @@
 |:---|:---|:---|:---:|:---:|:---|
 | ISS-001 | ALL-017 / Allie | `tech-tax-report.blade.php` 實體檔案缺失 (Route 與 Controller 存在) | 非阻塞 (暫未訪問) | 待排程 | 整頓 ALL-017 時補建視圖 |
 | ISS-002 | OWN-002 / Sophie | `login.blade.php` 疑似為廢棄舊版視圖 | 非阻塞 (無路由) | 待排程 | 建議後續安全清理或歸檔 |
-| ISS-003 | SIG-002 / Sidney | `login.blade.php` 舊版視圖無路由引用 | 非阻塞 (無路由) | 待排程 | 建議整頓認證模組時評估移除 |
+| ISS-003 | SIG-002 / Sing | `login.blade.php` 舊版視圖無路由引用 | 非阻塞 (無路由) | 待排程 | 建議整頓認證模組時評估移除 |
 | ISS-004 | layouts/auth.blade.php / Sophie | 發現 text-smxl, text-smsss 假 class | 非阻塞 (register 佈局) | 待排程 | 整頓註冊頁時一併修正 |
 | ISS-005 | iHub 部署腳本 / Hubie | 遠端 nginx root 指向 dist/，waw deploy rsync 目標路徑需優化 | 非阻塞 (部署設定) | 待排程 | 建議後續調整 deploy manifest 避免手動 rsync |
 | ISS-006 | OWN-031 / Sophie | 原 alerts.blade.php 的 @push 缺少 @endpush（Blade 標籤未閉合 bug）| 非阻塞 (已修復) | ✅ 本次整頓已順帶修復 | 移除 @push 即解決 |
 | ISS-007 | MEM-001/004/005 / Mina | welcome.blade.php login/history/exchange 區塊仍有約 10 處 text-[9px]/text-[10px] 假 class | 非阻塞 | 待排程 | 整頓各自視圖時一併修正 |
-| ISS-008 | SIG-009 / Sidney | deliveries.blade.php 大量 cyan 色系（16 處），其他 SIG 頁已改 sky，此頁尚未跟進 | 非阻塞 | 待排程 | 建議 SIG Wave 2 統一色系遷移 |
-| ISS-009 | SIG-009 / Sidney | deliveries.blade.php L130 使用 text-[10px] 非標準假 class，建議改為 text-xs | 非阻塞 | 待排程 | Wave 2 整頓時修正 |
-| ISS-010 | SIG-009 / Sidney | deliveries.blade.php L191 Modal 容器用 rounded-2xl，§7 標準為 rounded-xl | 非阻塞 | 待排程 | Wave 2 整頓時統一 |
+| ISS-008 | SIG-009 / Sing | deliveries.blade.php 大量 cyan 色系（16 處），其他 SIG 頁已改 sky，此頁尚未跟進 | 非阻塞 | 待排程 | 建議 SIG Wave 2 統一色系遷移 |
+| ISS-009 | SIG-009 / Sing | deliveries.blade.php L130 使用 text-[10px] 非標準假 class，建議改為 text-xs | 非阻塞 | 待排程 | Wave 2 整頓時修正 |
+| ISS-010 | SIG-009 / Sing | deliveries.blade.php L191 Modal 容器用 rounded-2xl，§7 標準為 rounded-xl | 非阻塞 | 待排程 | Wave 2 整頓時統一 |
 | ISS-011 | iHub / Hubie | index.html L1450/L1452：.session-progress 與 #session-timeout-bar 有 inline style（靜態，JS 無引用），HUB-005 工單範圍外漏掉 | 非阻塞 | 待排程 | Wave 2 iHub 整頓時一併清除，移至 .session-progress / #session-timeout-bar CSS |
 
 ---
@@ -299,6 +299,6 @@
 | Sophie (Owner) | TASK_UI_OWN_WAVE2 | 10 頁 | 2026-10-07 05:42 | ✅ 完成 (Commit 3592c97) |
 | Allie (Alliance) | TASK_UI_ALL_WAVE2 | 14 頁 | 2026-10-07 05:42 | ✅ 完成 (Commit f6cbb56) |
 | Mina (Member) | TASK_UI_MEM_WAVE2 | 5 頁 | 2026-10-07 05:42 | ✅ 完成 (Commit ce4339f) |
-| Sidney (SignalHub) | TASK_UI_SIG_WAVE2 | 13 頁審查與修復 | 2026-10-07 05:42 | ✅ 完成 (Commit 08fd48b) |
+| Sing (SignalHub) | TASK_UI_SIG_WAVE2 | 13 頁審查與修復 | 2026-10-07 05:42 | ✅ 完成 (Commit 08fd48b) |
 | Hubie (iHub) | TASK_UI_HUB_WAVE2 | ISS-011 修復 + sim-bill | 2026-10-07 05:44 | ✅ 完成 (Commit 1819f0c) |
 

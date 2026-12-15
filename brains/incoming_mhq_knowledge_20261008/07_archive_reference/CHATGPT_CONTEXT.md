@@ -47,7 +47,7 @@ WAW (wawIoT) 是一套專為實體遊藝場、電玩娛樂城、街機與物聯�
 - **雲端與基礎設施**：【已實作 / 運行中】
   - 核心 MySQL `iotv9` 於 Oracle Cloud 專用 DB 伺服器 (`infra`) 穩定運行，SignalHub 5 張核心業務表遷移完畢。
   - Mosquitto MQTT Broker (TLS 8883) 與監聽 Daemon 正常運作。
-  - Owner (Sophie, `iot.tg25.win`)、SignalHub (Sidney, `signal.tg25.win`)、Member (Mina, `win.tg25.win`)、Alliance (Allie, `ali.tg25.win`) 四大獨立 Laravel 站點已部署並在線。
+  - Owner (Sophie, `iot.tg25.win`)、SignalHub (Sing, `signal.tg25.win`)、Member (Mina, `win.tg25.win`)、Alliance (Allie, `ali.tg25.win`) 四大獨立 Laravel 站點已部署並在線。
 - **進行中工作**：
   - SignalHub 與第三方遊戲系統（小猴）之端對端端點串接與壓力測試。
   - 設備日結自動化與營業月結報表產生器。
@@ -174,7 +174,7 @@ WAW (wawIoT) 是一套專為實體遊藝場、電玩娛樂城、街機與物聯�
 | :--- | :--- | :--- |
 | **HQ** | `brains/knowledge/`<br>`dev_tools/` | • 全域架構規劃、知識庫維護（唯一寫入權限）<br>• `waw_ops.sh` 派工中樞、全域決策裁決 |
 | **Sophie** | `PROJECT/Owner` | • 營運商/場地主管理後台 (`iot.tg25.win` @ yd174)<br>• 完成 M1~M4 模組、信號設定入口、場地營運儀表板 |
-| **Sidney** | `PROJECT/SignalHub` | • 信號中心獨立站點 (`signal.tg25.win` @ yd174)<br>• 完成 4 大核心頁面、腳位映射、Webhook 轉發、相容小猴回調 |
+| **Sing** | `PROJECT/SignalHub` | • 信號中心獨立站點 (`signal.tg25.win` @ yd174)<br>• 完成 4 大核心頁面、腳位映射、Webhook 轉發、相容小猴回調 |
 | **Mina** | `PROJECT/Member` | • 玩家會員端 PWA/前端 (`win.tg25.win` @ yd177)<br>• 完成掃碼開分、會話維護、虛擬錢包扣款 |
 | **Ina** | `PROJECT/Infra` | • 基礎設施、資料庫與通訊 (@ infra)<br>• 維護 `iotv9` Central DB、MQTT Broker、內部 Listener Daemon |
 | **Allie** | `PROJECT/Alliance` | • 聯盟與燒錄出貨後台 (`ali.tg25.win` @ yd16)<br>• 設備韌體配對、條碼出貨（`burning.blade.php` 凍結維護） |
@@ -188,8 +188,8 @@ WAW (wawIoT) 是一套專為實體遊藝場、電玩娛樂城、街機與物聯�
 
 | 決策日期 | 決策主題 | 決策內容與技術考量 | 影響專案 |
 | :--- | :--- | :--- | :--- |
-| **2026-09-04** | **廢除機台編號** | **徹底移除 `machine_number` / `machine_name`**。<br>考量：硬體層專注識別我是誰 (`chip_id`)；USB CDC 無法從雲端同步名稱；避免兩套編號混淆。 | Coli, Sidney |
-| **2026-09-03** | **開洗分雙軌輸出** | **同時支援 MQTTS 雲端軌與 Type-C 地端串列軌**。<br>考量：適應現場完全無外網之封閉場地，達到毫秒級即時通報。 | Coli, Sidney |
+| **2026-09-04** | **廢除機台編號** | **徹底移除 `machine_number` / `machine_name`**。<br>考量：硬體層專注識別我是誰 (`chip_id`)；USB CDC 無法從雲端同步名稱；避免兩套編號混淆。 | Coli, Sing |
+| **2026-09-03** | **開洗分雙軌輸出** | **同時支援 MQTTS 雲端軌與 Type-C 地端串列軌**。<br>考量：適應現場完全無外網之封閉場地，達到毫秒級即時通報。 | Coli, Sing |
 | **2026-08-03** | **術語標準化 Phase 1** | **全面統一使用 `venue` (廢棄 store) 與 `device` (暫代 machine)**。<br>考量：消弭資料庫與程式碼中 store/venue 與 device/machine 混用亂象。 | 全體 Agent |
 | **2026-06-19** | **脈衝核心三定律** | **確立「脈衝即真理、代幣為整數、比例留快照」**。<br>考量：奠定金融級對帳基礎，杜絕小數點浮點誤差與歷史帳目失真。 | 全體 Agent |
 | **2026-05-08** | **紙鈔暫存人工確認** | **兌幣機 Escrow 採人工按鈕確認入箱機制**。<br>考量：避免玩家誤投假鈔或取消投幣產生爭議，提升現場交易安全性。 | Fio, Mina, Hubie |

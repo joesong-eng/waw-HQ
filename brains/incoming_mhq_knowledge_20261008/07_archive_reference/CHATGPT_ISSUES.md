@@ -21,7 +21,7 @@
   - `05_business_flows/DECISION_REMOVE_MACHINE_NUMBER_2026-09-04.md`
   - *內容*：2026-09-04 由 HQ + Joe 拍板**徹底廢除**該欄位！硬體只負責識別我是誰 (`chip_id`)，不得在韌體維護業務名稱。
 - **代碼現況**：
-  - Coli 韌體 (`IOTwawS3` v1.0.28 / v2.0.5) 與 Sidney 後台已移除此欄位。
+  - Coli 韌體 (`IOTwawS3` v1.0.28 / v2.0.5) 與 Sing 後台已移除此欄位。
 - **ChatGPT 易踩雷區**：嚴禁建議在韌體或 Webhook 中重新加回 `machine_number`！
 
 ---
@@ -49,7 +49,7 @@
 - **外部文檔**：給合作夥伴（小猴）的文件規定回傳 `actual_points`。
 - **內部資料庫**：`signal_webhook_deliveries` 資料表歷史欄位為 `cleared_points`。
 - **韌體端**：`PROJECT/IOTwawS3/src/modules/usb_cdc_comm.c` 目前解析之 JSON 欄位為 `cleared_points`。
-- **解決現況**：Sidney 在 `SignalWebhookDelivery.php` 建立了 Accessor/Mutator 雙向映射，並在 `CallbackAckController.php` 中同時兼容 `actual_points` 與 `cleared_points`。
+- **解決現況**：Sing 在 `SignalWebhookDelivery.php` 建立了 Accessor/Mutator 雙向映射，並在 `CallbackAckController.php` 中同時兼容 `actual_points` 與 `cleared_points`。
 
 ---
 
@@ -74,7 +74,7 @@
   - **IOTwawS3 (Coli v2.0.5)**: PROJECT/IOTwawS3/src/services/mqtt_service.c 第 165 行明確寫死：
     snprintf(broker_uri, sizeof(broker_uri), "mqtts://direct-mqtt.tg25.win:8883");
     platformio.ini 亦編譯 -DMQTT_BROKER_HOST=\"direct-mqtt.tg25.win\".
-  - **SignalHub (Sidney)**: PROJECT/SignalHub/config/services.php 第 59 行預設為：
+  - **SignalHub (Sing)**: PROJECT/SignalHub/config/services.php 第 59 行預設為：
     'broker' => env('MQTT_BROKER', 'direct-mqtt.tg25.win').
 - **過時殘留代碼 (技術債)**：
   - **IOTkiosk_v0 (Fio v1.5.4)**: PROJECT/IOTkiosk_v0/src/services/mqtt_service.c 第 181 行仍殘留舊代碼：
@@ -94,7 +94,7 @@
 | 專案目錄 | 負責 Agent | 當前狀態 | 已完成核心模組 | 測試中模組 | 未完成 / 規劃中模組 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Owner** | Sophie | 運行中 | M1 登入、M2 儀表板、M3 設備列表、M4 場地管理、信號設定入口選單 | 訂閱月租出帳自動化、多角色權限細分 | 自動生成月結報表、LINE 官方警報發送 |
-| **SignalHub** | Sidney | 核心就緒 | 4 大核心頁面、腳位映射、日結規則、Webhook 派送重試、小猴 Mock 測試 | 端對端實際機台連動、動態 IP 簽名校驗 | 第三方開發者平台 (API Key 申請與計費) |
+| **SignalHub** | Sing | 核心就緒 | 4 大核心頁面、腳位映射、日結規則、Webhook 派送重試、小猴 Mock 測試 | 端對端實際機台連動、動態 IP 簽名校驗 | 第三方開發者平台 (API Key 申請與計費) |
 | **Member** | Mina | 運行中 | 會員登入、錢包餘額、掃碼開分、交易日誌 | 即時退幣彩票入帳 | 多幣種即時兌換、社群活動模組 |
 | **Infra** | Ina | 運行中 | `iotv9` Central DB 維護、MQTT Broker (Mosquitto TLS)、內部 API 橋接 | MQTT Listener 高併發壓測 | DB 自動雙向備份與災難復原演練 |
 | **Alliance** | Allie | 運行中 | 採集卡設備配對、韌體出貨燒錄進度、QR Code 標籤列印 | 批次出貨異常捕獲 | 代理商獨立分銷與對帳系統 |

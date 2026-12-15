@@ -30,7 +30,7 @@ agent_to_module() {
         hubie|ihub) echo "ihub";;
         fio|kiosk|iotkiosk_v0) echo "fio";;
         coli|waws3|iotwaws3) echo "coli";;
-        sidney|signalhub|signal) echo "signalhub";;
+        sing|signalhub|signal) echo "signalhub";;
         nova|novacore) echo "nova";;
         kiddy|kioskpay) echo "kiddy";;
         shannie) echo "shannie";;
@@ -50,7 +50,7 @@ module_to_display_name() {
         ihub) echo "Hubie";;
         fio) echo "Fio";;
         coli) echo "Coli";;
-        signalhub) echo "Sidney";;
+        signalhub) echo "Sing";;
         nova) echo "Nova";;
         kiddy) echo "Kiddy";;
         shannie) echo "Shannie";;

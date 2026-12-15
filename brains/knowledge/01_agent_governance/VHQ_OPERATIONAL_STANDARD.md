@@ -54,7 +54,7 @@
 | **Mina** | member | `yd177` | `/www/wwwroot/win.tg25.win` | Laravel | `win.tg25.win` | reverb |
 | **Allie** | alliance | `yd16` | `/www/wwwroot/ali.tg25.win` | Laravel | `ali.tg25.win` | - |
 | **Hubie** | ihub | `yd177` | `/www/wwwroot/ihub.tg25.win` | Node.js | `ihub.tg25.win` | - |
-| **Sidney** | signalhub | `yd174` | `/www/wwwroot/signal.tg25.win` | Laravel | `signal.tg25.win` | - |
+| **Sing** | signalhub | `yd174` | `/www/wwwroot/signal.tg25.win` | Laravel | `signal.tg25.win` | - |
 | **Ina** | infra | `infra` | `/home/ubuntu/tg25-infra` | Python | - | mqtt-listener |
 | **Fio** | fio, kiosk | 本地硬體 | 本地韌體燒錄 / OTA | ESP32 | - | - |
 | **Coli** | coli, waws3 | 本地硬體 | 本地韌體燒錄 / OTA | ESP32-S3 | - | - |

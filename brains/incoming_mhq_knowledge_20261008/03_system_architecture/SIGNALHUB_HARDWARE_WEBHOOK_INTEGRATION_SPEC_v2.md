@@ -3,7 +3,7 @@
 - **文檔版本**：v2.7 (純硬體觸發架構、移除 amount/unit/pulse_ratio 冗餘換算欄位、對齊 UI1/UI2 雙軌返回機制與 actual_points 規範)
 - **發布日期**：2026-09-08
 - **主管單位**：WAW HQ
-- **適用對象**：HQ 協調員、Sidney (SignalHub 前端/API)、Coli (IOTwawS3 韌體)、Ina (Infra 資料庫)、第三方開發工程師 (小猴/合作商)
+- **適用對象**：HQ 協調員、Sing (SignalHub 前端/API)、Coli (IOTwawS3 韌體)、Ina (Infra 資料庫)、第三方開發工程師 (小猴/合作商)
 
 ---
 

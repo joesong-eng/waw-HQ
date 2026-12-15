@@ -51,7 +51,7 @@ WAW (wawIoT) 是一套專為實體遊藝場、電玩娛樂城、街機與物聯�
 - **雲端與基礎設施**：【已實作 / 運行中】
   - 核心 MySQL `iotv9` 於 Oracle Cloud 專用 DB 伺服器 (`infra`) 穩定運行，SignalHub 5 張核心業務表遷移完畢。
   - Mosquitto MQTT Broker (TLS 8883) 與監聽 Daemon 正常運作。
-  - Owner (Sophie, `iot.tg25.win`)、SignalHub (Sidney, `signal.tg25.win`)、Member (Mina, `win.tg25.win`)、Alliance (Allie, `ali.tg25.win`) 四大獨立 Laravel 站點已部署並在線。
+  - Owner (Sophie, `iot.tg25.win`)、SignalHub (Sing, `signal.tg25.win`)、Member (Mina, `win.tg25.win`)、Alliance (Allie, `ali.tg25.win`) 四大獨立 Laravel 站點已部署並在線。
 - **進行中工作**：
   - SignalHub 與第三方遊戲系統（小猴）之端對端端點串接與壓力測試。
   - 設備日結自動化與營業月結報表產生器。
@@ -178,7 +178,7 @@ WAW (wawIoT) 是一套專為實體遊藝場、電玩娛樂城、街機與物聯�
 | :--- | :--- | :--- |
 | **HQ** | `brains/knowledge/`<br>`dev_tools/` | • 全域架構規劃、知識庫維護（唯一寫入權限）<br>• `waw_ops.sh` 派工中樞、全域決策裁決 |
 | **Sophie** | `PROJECT/Owner` | • 營運商/場地主管理後台 (`iot.tg25.win` @ yd174)<br>• 完成 M1~M4 模組、信號設定入口、場地營運儀表板 |
-| **Sidney** | `PROJECT/SignalHub` | • 信號中心獨立站點 (`signal.tg25.win` @ yd174)<br>• 完成 4 大核心頁面、腳位映射、Webhook 轉發、相容小猴回調 |
+| **Sing** | `PROJECT/SignalHub` | • 信號中心獨立站點 (`signal.tg25.win` @ yd174)<br>• 完成 4 大核心頁面、腳位映射、Webhook 轉發、相容小猴回調 |
 | **Mina** | `PROJECT/Member` | • 玩家會員端 PWA/前端 (`win.tg25.win` @ yd177)<br>• 完成掃碼開分、會話維護、虛擬錢包扣款 |
 | **Ina** | `PROJECT/Infra` | • 基礎設施、資料庫與通訊 (@ infra)<br>• 維護 `iotv9` Central DB、MQTT Broker、內部 Listener Daemon |
 | **Allie** | `PROJECT/Alliance` | • 聯盟與燒錄出貨後台 (`ali.tg25.win` @ yd16)<br>• 設備韌體配對、條碼出貨（`burning.blade.php` 凍結維護） |
@@ -192,8 +192,8 @@ WAW (wawIoT) 是一套專為實體遊藝場、電玩娛樂城、街機與物聯�
 
 | 決策日期 | 決策主題 | 決策內容與技術考量 | 影響專案 |
 | :--- | :--- | :--- | :--- |
-| **2026-09-04** | **廢除機台編號** | **徹底移除 `machine_number` / `machine_name`**。<br>考量：硬體層專注識別我是誰 (`chip_id`)；USB CDC 無法從雲端同步名稱；避免兩套編號混淆。 | Coli, Sidney |
-| **2026-09-03** | **開洗分雙軌輸出** | **同時支援 MQTTS 雲端軌與 Type-C 地端串列軌**。<br>考量：適應現場完全無外網之封閉場地，達到毫秒級即時通報。 | Coli, Sidney |
+| **2026-09-04** | **廢除機台編號** | **徹底移除 `machine_number` / `machine_name`**。<br>考量：硬體層專注識別我是誰 (`chip_id`)；USB CDC 無法從雲端同步名稱；避免兩套編號混淆。 | Coli, Sing |
+| **2026-09-03** | **開洗分雙軌輸出** | **同時支援 MQTTS 雲端軌與 Type-C 地端串列軌**。<br>考量：適應現場完全無外網之封閉場地，達到毫秒級即時通報。 | Coli, Sing |
 | **2026-08-03** | **術語標準化 Phase 1** | **全面統一使用 `venue` (廢棄 store) 與 `device` (暫代 machine)**。<br>考量：消弭資料庫與程式碼中 store/venue 與 device/machine 混用亂象。 | 全體 Agent |
 | **2026-06-19** | **脈衝核心三定律** | **確立「脈衝即真理、代幣為整數、比例留快照」**。<br>考量：奠定金融級對帳基礎，杜絕小數點浮點誤差與歷史帳目失真。 | 全體 Agent |
 | **2026-05-08** | **紙鈔暫存人工確認** | **兌幣機 Escrow 採人工按鈕確認入箱機制**。<br>考量：避免玩家誤投假鈔或取消投幣產生爭議，提升現場交易安全性。 | Fio, Mina, Hubie |
@@ -280,7 +280,7 @@ WAW (wawIoT) 是一套軟硬體高度整合的遊藝場/街機與物聯網點數
 
 | 主機 SSH 別名 | 實體 IP 位址 | SSH 端口 | 使用者 | 憑證路徑 | 負責 Agent | 託管站點 / 核心服務 | 伺服器實體目錄 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`yd174`**<br>(別名: `v9`, `Owner`, `blc`) | 129.153.116.174 | 39022 | ubuntu | `~/.ssh/id_rsa` | **Sophie**<br>**Sidney** | • **Owner 營運後台** (`iot.tg25.win`)<br>• **SignalHub 信號中心** (`signal.tg25.win`) | `/www/wwwroot/iot.tg25.win`<br>`/www/wwwroot/signal.tg25.win` |
+| **`yd174`**<br>(別名: `v9`, `Owner`, `blc`) | 129.153.116.174 | 39022 | ubuntu | `~/.ssh/id_rsa` | **Sophie**<br>**Sing** | • **Owner 營運後台** (`iot.tg25.win`)<br>• **SignalHub 信號中心** (`signal.tg25.win`) | `/www/wwwroot/iot.tg25.win`<br>`/www/wwwroot/signal.tg25.win` |
 | **`yd177`**<br>(別名: `mina`, `ihub`, `yd47`) | 129.146.103.177 | 39022 | ubuntu | `~/.ssh/id_rsa` | **Mina**<br>**Hubie** | • **Member 會員前端** (`win.tg25.win`)<br>• **iHub 平板 API** (`ihub.tg25.win`) | `/www/wwwroot/win.tg25.win`<br>`/www/wwwroot/ihub.tg25.win` |
 | **`yd16`**<br>(別名: `alliance`) | 137.131.50.16 | 39022 | ubuntu | `~/.ssh/id_rsa` | **Allie** | • **Alliance 聯盟/燒錄後台** (`ali.tg25.win`) | `/www/wwwroot/ali.tg25.win` |
 | **`infra`**<br>(別名: `db`) | 141.148.165.50 | 39022 | ubuntu | `~/.ssh/id_rsa` | **Ina** | • **Central MySQL (`iotv9`)**<br>• **MQTT Broker (Mosquitto TLS)**<br>• MQTT 信號監聽器 (Daemon) | `/home/ubuntu/tg25-infra` |
@@ -348,7 +348,7 @@ WAW (wawIoT) 是一套軟硬體高度整合的遊藝場/街機與物聯網點數
 在理解 WAW 架構時，**最致命的錯誤**就是混淆「電腦型網路遊戲機」與「傳統單機投幣機」。兩者在硬體定位、信號意義與金流邏輯上完全不同：
 
 ### 3.1 模型 A：電腦型聯網遊戲機 (PC-Based Online Game Machine)
-- **代表專案**：`SignalHub` (Sidney) + `IOTwawS3` (Coli)
+- **代表專案**：`SignalHub` (Sing) + `IOTwawS3` (Coli)
 - **機台架構**：遊戲運行於專用電腦（PC 主機），機台內部的點數增減、遊戲規則、賠率與清算**100% 由遊戲商後端伺服器控制**。
 - **採集卡定位**：**透明邊緣中繼器 (Transparent Relay)**。採集卡**絕不介入**遊戲業務邏輯，不換算點數，不修改機台記憶體。
 - **兩條完全獨立的信號通道**：
@@ -1265,7 +1265,7 @@ CREATE TABLE \`member_wallets\` (
   - `05_business_flows/DECISION_REMOVE_MACHINE_NUMBER_2026-09-04.md`
   - *內容*：2026-09-04 由 HQ + Joe 拍板**徹底廢除**該欄位！硬體只負責識別我是誰 (`chip_id`)，不得在韌體維護業務名稱。
 - **代碼現況**：
-  - Coli 韌體 (`IOTwawS3` v1.0.28 / v2.0.5) 與 Sidney 後台已移除此欄位。
+  - Coli 韌體 (`IOTwawS3` v1.0.28 / v2.0.5) 與 Sing 後台已移除此欄位。
 - **ChatGPT 易踩雷區**：嚴禁建議在韌體或 Webhook 中重新加回 `machine_number`！
 
 ---
@@ -1293,7 +1293,7 @@ CREATE TABLE \`member_wallets\` (
 - **外部文檔**：給合作夥伴（小猴）的文件規定回傳 `actual_points`。
 - **內部資料庫**：`signal_webhook_deliveries` 資料表歷史欄位為 `cleared_points`。
 - **韌體端**：`PROJECT/IOTwawS3/src/modules/usb_cdc_comm.c` 目前解析之 JSON 欄位為 `cleared_points`。
-- **解決現況**：Sidney 在 `SignalWebhookDelivery.php` 建立了 Accessor/Mutator 雙向映射，並在 `CallbackAckController.php` 中同時兼容 `actual_points` 與 `cleared_points`。
+- **解決現況**：Sing 在 `SignalWebhookDelivery.php` 建立了 Accessor/Mutator 雙向映射，並在 `CallbackAckController.php` 中同時兼容 `actual_points` 與 `cleared_points`。
 
 ---
 
@@ -1318,7 +1318,7 @@ CREATE TABLE \`member_wallets\` (
   - **IOTwawS3 (Coli v2.0.5)**: PROJECT/IOTwawS3/src/services/mqtt_service.c 第 165 行明確寫死：
     snprintf(broker_uri, sizeof(broker_uri), "mqtts://direct-mqtt.tg25.win:8883");
     platformio.ini 亦編譯 -DMQTT_BROKER_HOST=\"direct-mqtt.tg25.win\".
-  - **SignalHub (Sidney)**: PROJECT/SignalHub/config/services.php 第 59 行預設為：
+  - **SignalHub (Sing)**: PROJECT/SignalHub/config/services.php 第 59 行預設為：
     'broker' => env('MQTT_BROKER', 'direct-mqtt.tg25.win').
 - **過時殘留代碼 (技術債)**：
   - **IOTkiosk_v0 (Fio v1.5.4)**: PROJECT/IOTkiosk_v0/src/services/mqtt_service.c 第 181 行仍殘留舊代碼：
@@ -1338,7 +1338,7 @@ CREATE TABLE \`member_wallets\` (
 | 專案目錄 | 負責 Agent | 當前狀態 | 已完成核心模組 | 測試中模組 | 未完成 / 規劃中模組 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Owner** | Sophie | 運行中 | M1 登入、M2 儀表板、M3 設備列表、M4 場地管理、信號設定入口選單 | 訂閱月租出帳自動化、多角色權限細分 | 自動生成月結報表、LINE 官方警報發送 |
-| **SignalHub** | Sidney | 核心就緒 | 4 大核心頁面、腳位映射、日結規則、Webhook 派送重試、小猴 Mock 測試 | 端對端實際機台連動、動態 IP 簽名校驗 | 第三方開發者平台 (API Key 申請與計費) |
+| **SignalHub** | Sing | 核心就緒 | 4 大核心頁面、腳位映射、日結規則、Webhook 派送重試、小猴 Mock 測試 | 端對端實際機台連動、動態 IP 簽名校驗 | 第三方開發者平台 (API Key 申請與計費) |
 | **Member** | Mina | 運行中 | 會員登入、錢包餘額、掃碼開分、交易日誌 | 即時退幣彩票入帳 | 多幣種即時兌換、社群活動模組 |
 | **Infra** | Ina | 運行中 | `iotv9` Central DB 維護、MQTT Broker (Mosquitto TLS)、內部 API 橋接 | MQTT Listener 高併發壓測 | DB 自動雙向備份與災難復原演練 |
 | **Alliance** | Allie | 運行中 | 採集卡設備配對、韌體出貨燒錄進度、QR Code 標籤列印 | 批次出貨異常捕獲 | 代理商獨立分銷與對帳系統 |

@@ -58,7 +58,7 @@
 | **Mina** | Member | `Member/` | `yd177` | 玩家前端 (Laravel, Vue/Blade, Reverb WS)。即時互動、會員錢包、開分。 |
 | **Allie** | Alliance | `Alliance/` | `yd16` | 供應商與代理商後台 (Laravel)。設備出貨、授權費、分潤對賬。 |
 | **Hubie** | iHub | `iHub/` | `yd177` | Android APK 服務端 (Node.js)。Kiosk 兌幣通訊、點鈔機整合。 |
-| **Sidney** | SignalHub | `SignalHub/` | `yd174` | 信號中心獨立專案 (Laravel)。開放信號協議、跨庫解耦、訊號路由。 |
+| **Sing** | SignalHub | `SignalHub/` | `yd174` | 信號中心獨立專案 (Laravel)。開放信號協議、跨庫解耦、訊號路由。 |
 | **Ina** | Infra | `Infra/` (`tg25-infra`) | `infra` | 資料庫與 MQTT 基礎設施 (Python, MySQL)。`mqtt-listener` 守護。 |
 | **Fio** | IOTkiosk_v0 | `IOTkiosk_v0/` | 本地/OTA | 兌幣卡韌體 (ESP32 C/C++)。紙鈔機脈衝採集、出幣馬達控制。 |
 | **Coli** | IOTwawS3 | `IOTwawS3/` | 本地/OTA | 遊戲採集卡韌體 (ESP32-S3 C/C++)。機台即時訊號、投退幣遙測。 |

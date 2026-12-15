@@ -2,7 +2,7 @@
 
 > **版本**：v2.0.0 (2026-11-20 整合 Padding 扁平化規範)
 > **適用專案**：全站前端（ali / iot / win / ihub / signal / 9router 及未來新站點)
-> **適用角色**：Mina, Sophie, Allie, Hubie, Sidney 及所有前端工程 Agent
+> **適用角色**：Mina, Sophie, Allie, Hubie, Sing 及所有前端工程 Agent
 > **推行策略**：新頁面強制執行，既有頁面分階段改造
 > **核心宗旨**：以玩家體驗為本，杜絕任何因字串長度、螢幕尺寸導致的破版，禁止在不同頁面重複犯同類低級錯誤。
 
@@ -222,7 +222,7 @@
 
 **P1 - 次階段改造**（中頻訪問頁面）：
 - ali.tg25.win：主要業務頁面（Allie 負責）
-- signal.tg25.win：信號中心主頁（Sidney 負責）
+- signal.tg25.win：信號中心主頁（Sing 負責）
 
 **P2 - 後續優化**（低頻頁面或已符合規範）：
 - ihub.tg25.win：APK 下載頁（Hubie 負責）
@@ -250,7 +250,7 @@
 | Sophie | iot.tg25.win | 營運商後台（規則 7 強制，規則 1-6 參考） |
 | Allie | ali.tg25.win | 供應商代理商（規則 7 強制，規則 1-6 參考） |
 | Hubie | ihub.tg25.win | Android APK 下載頁（規則 7 強制） |
-| Sidney | signal.tg25.win | 信號中心（規則 7 強制） |
+| Sing | signal.tg25.win | 信號中心（規則 7 強制） |
 | audit | 9router.tg25.win | HQ 內部工具（規則 7 已示範改造） |
 
 ---

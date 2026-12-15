@@ -48,7 +48,7 @@ detect_agent() {
         */PROJECT/Infra*|*/PROJECT/Ina*|*/tg25-infra*) echo "infra" ;;
         */PROJECT/Alliance*|*/PROJECT/Allie*|*/Alliance*) echo "alliance" ;;
         */PROJECT/iHub*|*/PROJECT/Hubie*|*/iHub*) echo "ihub" ;;
-        */PROJECT/SignalHub*|*/PROJECT/Sidney*|*/SignalHub*) echo "signalhub" ;;
+        */PROJECT/SignalHub*|*/PROJECT/Sing*|*/SignalHub*) echo "signalhub" ;;
         */PROJECT/IOTkiosk_v0*|*/PROJECT/Fio*) echo "fio" ;;
         */PROJECT/IOTwawS3*|*/PROJECT/Coli*) echo "coli" ;;
         */PROJECT/NovaCore*|*/PROJECT/Nova*) echo "nova" ;;
