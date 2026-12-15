@@ -99,7 +99,7 @@
 
 4. **SignalHub 臨時檔案清理**
    - 修復腳本: fix_repo_sync.sh, run_unify.sh, vps_check.sh
-   - 診斷報告: SIDNEY_REPO_DIAGNOSIS_REPORT.md 等
+   - 診斷報告: SING_REPO_DIAGNOSIS_REPORT.md 等
 
 ### 低優先級
 

@@ -25,7 +25,7 @@ agent_to_lower() {
         hubie|ihub) echo "ihub";;
         fio|kiosk) echo "fio";;
         coli|waws3) echo "coli";;
-        sidney|signalhub) echo "signalhub";;
+        sing|signalhub) echo "signalhub";;
         nova|novacore) echo "nova";;
         kiddy|kioskpay) echo "kiddy";;
         *) echo "${agent_lower}";;

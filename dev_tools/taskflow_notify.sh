@@ -20,7 +20,7 @@ agent_to_lower() {
     ina) echo "infra" ;;
     allie) echo "alliance" ;;
     hubie) echo "ihub" ;;
-    sidney|signal) echo "signalhub" ;;
+    sing|signal) echo "signalhub" ;;
     *) echo "$a" ;;
   esac
 }
