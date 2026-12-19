@@ -275,14 +275,14 @@ Response 422（兌幣卡離線）:
 **Infra bridge 端點**（iHub 呼叫）：
 ```
 POST api.tg25.win/api/kiosk/session/{session_id}/end
-Headers: X-Internal-Key: ***REMOVED***
+Headers: X-Internal-Key: <PLACEHOLDER>
 Body: { "reason": "ihub_manual" | "ihub_force_ended" | "ihub_timeout" }
 ```
 
 **Member 端點**（Infra bridge 轉發）：
 ```
 POST win.tg25.win/api/kiosk/session/{session_id}/end
-Headers: X-Internal-Key: ***REMOVED***
+Headers: X-Internal-Key: <PLACEHOLDER>
 Body: { "reason": "ihub_manual" | "ihub_force_ended" | "ihub_timeout" }
 
 Response 200:

@@ -325,12 +325,12 @@ audit 回報 Member 需求共識 v2 有 6 項待確認事項（Q1～Q6），需�
 ## iHub (ihub.tg25.win) 審核與安全治理推進（2026-11-23）
 - **Audit 審核通過 (Closed)**：
   - Audit 於 2026-11-23 提交 iHub 專案審核報告（`REPORT_IHUB_20261123.md`），vHQ 已獨立審查核實完畢並結案歸檔。
-  - **評定**：🔴 P0 為 0 項；🟡 P1 為 2 項（IH-P1-01 前端 bundle 打包暴露內部金鑰 `***REMOVED***`、IH-P1-02 模擬器 API 無鑑權對外）；🟢 P2 為 4 項。
+  - **評定**：🔴 P0 為 0 項；🟡 P1 為 2 項（IH-P1-01 前端 bundle 打包暴露內部金鑰 `<PLACEHOLDER>`、IH-P1-02 模擬器 API 無鑑權對外）；🟢 P2 為 4 項。
   - **通過項**：狀態機（idle→qr_ready→active→completed）、Escrow 15秒超時退鈔、大字字體展示、WebSocket 5 大事件處理等核心業務均通過。
   - **HQ 審核報告**：`.taskflow/hq/outbox/20261123_033000_HQ_REVIEW_AUDIT_IHUB.md`。
 - **安全治理與 BFF 改造：✅ 驗收合格並正式結案 (Closed - 2026-11-24)**：
   - **落地成果與生產驗證鐵證**：
-    1. **前端徹底零金鑰化 (IH-P1-01)**：移除了所有 `VITE_INFRA_API_KEY`，重新構建。生產 `yd177:/www/wwwroot/ihub.tg25.win/dist/` 經 grep 內部金鑰 `***REMOVED***` **0 命中**！
+    1. **前端徹底零金鑰化 (IH-P1-01)**：移除了所有 `VITE_INFRA_API_KEY`，重新構建。生產 `yd177:/www/wwwroot/ihub.tg25.win/dist/` 經 grep 內部金鑰 `<PLACEHOLDER>` **0 命中**！
     2. **BFF 反向代理與 Node 20 undici 連通**：Node.js 後端架構實作 5 個 `/api/kiosk/*` 端點，以 `undici.Agent` (`setGlobalDispatcher`) 放行內部自簽 TLS，伺服器端統一注入金鑰轉發。實測 `POST https://ihub.tg25.win/api/kiosk/token` 成功取得合法 Token（HTTP 200）。
     3. **模擬器安全鎖定 (IH-P1-02)**：`POST https://ihub.tg25.win/api/simulator/bill` 生產需 `SIMULATOR_KEY` 認證，公網未授權直接 403 Forbidden 攔截。
     4. **健康檢查修復 (IH-P2-03)**：Nginx 配置 proxy_pass，`curl https://ihub.tg25.win/health` 實測精準回傳 JSON `{"status":"ok"}`（SPA fallback 排除）。

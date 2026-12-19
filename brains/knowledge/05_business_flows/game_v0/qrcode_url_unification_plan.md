@@ -49,7 +49,7 @@ AFTER chip_id;
 新增端點：
 ```
 GET /api/device/by-node/{node_id}
-Header: X-API-Key: ***REMOVED***
+Header: X-API-Key: <PLACEHOLDER>
 
 Response 200:
 {
@@ -140,7 +140,7 @@ if (decodedText.includes('win.tg25.win/m/play')) {
 **後端 bind API（`DeviceController.php`）**：
 - `POST /api/device/bind` request body 從 `{chip_id}` 改為 `{node_id}`
 - 呼叫 Infra：`GET https://api.tg25.win/api/device/by-node/{node_id}`
-  - Header: `X-API-Key: ***REMOVED***`
+  - Header: `X-API-Key: <PLACEHOLDER>`
 - `device_sessions` 表新增 `node_id` 欄位（migration），改存 `node_id`
 
 ---
