@@ -34,7 +34,7 @@
 **來源**: 實際代碼
 
 ```
-X-Internal-Key: ***REMOVED***
+X-Internal-Key: REDACTED_S02
 ```
 
 **驗證方式**: 

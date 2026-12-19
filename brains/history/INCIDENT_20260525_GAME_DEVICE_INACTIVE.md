@@ -25,7 +25,7 @@
 
 ```bash
 curl "https://api.tg25.win/api/device/by-node/device_002" \
-  -H "X-API-Key: ***REMOVED***"
+  -H "X-API-Key: REDACTED_S04"
 # 回應：{"detail":{"error":"device not active"}}
 ```
 

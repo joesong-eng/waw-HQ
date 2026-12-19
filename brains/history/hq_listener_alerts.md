@@ -28,7 +28,7 @@
 - 實作了 `verifyIHubKey` 邏輯，確保 APK 使用 `waw-ota-...` 金鑰即可通過驗證。
 
 ✅ **後端隔離**：
-- 內部 Webhook 仍維持 `X-Internal-Key` (`***REMOVED***`) 認證，確保權責分離。
+- 內部 Webhook 仍維持 `X-Internal-Key` (`REDACTED_S02`) 認證，確保權責分離。
 
 ✅ **部署完畢**：
 - 已在 yd47 完成部署並清除快取，Hubie 現在可以使用 `X-INFRA-KEY` 進行聯調測試。

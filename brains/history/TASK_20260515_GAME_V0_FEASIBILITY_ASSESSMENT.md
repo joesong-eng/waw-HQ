@@ -237,7 +237,7 @@ pubdocs/02_projects/hq/01_業務場景故事/game_v0_v3/
 ### 4. 疑問與潛在衝突
 - ✅ MQTT Topic 影響：`command` 改 `cmd` 可能影響舊版，需確認測試機已更新
 - ✅ LWT 格式：需與 Coli 確認 Device 的 LWT 格式
-- ✅ API 認證：使用 `X-Internal-Key: ***REMOVED***`
+- ✅ API 認證：使用 `X-Internal-Key: REDACTED_S02`
 
 ### 5. 評估結論
 **技術完全可行。Infra 端的 Listener 架構已具備基礎能力，只需針對 v3 規格進行修改。待命執行。**
@@ -262,7 +262,7 @@ pubdocs/02_projects/hq/01_業務場景故事/game_v0_v3/
 
 ### ✅ 疑問澄清
 - LWT 格式：根據 `04_mqtt_spec.md`，LWT payload 為 `offline`（字符串）
-- API 認證：使用 `X-Internal-Key: ***REMOVED***` 正確
+- API 認證：使用 `X-Internal-Key: REDACTED_S02` 正確
 
 ### 🟢 審核結論
 **Ina 可行性報告通過！** 可以開始實作。
@@ -297,7 +297,7 @@ pubdocs/02_projects/hq/01_業務場景故事/game_v0_v3/
 ### 注意事項
 - **優先順序**: I1 必須先做（Coli 訂閱 `cmd` 不是 `command`）
 - **LWT 格式**: payload 為字符串 `offline`
-- **API 認證**: `X-Internal-Key: ***REMOVED***`
+- **API 認證**: `X-Internal-Key: REDACTED_S02`
 - **測試設備**: chip_id=i767e3ieju7wncy2
 
 ### 驗收標準
@@ -657,7 +657,7 @@ pubdocs/02_projects/hq/01_業務場景故事/game_v0_v3/
 
 2. **問題2：認證 Header 修正**
    - ✅ 修正為使用 `X-Internal-Key` 與 `callback_key`
-   - 對齊系統規範：`***REMOVED***`
+   - 對齊系統規範：`REDACTED_S02`
    - 函數：`fetchDeviceByNodeId`
 
 3. **問題3：機台佔用檢查補強**

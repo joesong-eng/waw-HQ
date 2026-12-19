@@ -94,7 +94,7 @@ curl -s -X POST https://win.tg25.win/api/device/settle \
 **測試 1: 首次 credit_out（建立 baseline）**
 ```bash
 curl -X POST https://win.tg25.win/internal/device/credit-out \
-  -H "X-Internal-Key: ***REMOVED***" \
+  -H "X-Internal-Key: REDACTED_S02" \
   -d '{"chip_id":"i767e3ieju7wncy2","cumulative_amount":50}'
 ```
 **結果**: ✅ `{"status":"baseline_created","message":"已建立累計值基線","current":50}`
@@ -102,7 +102,7 @@ curl -X POST https://win.tg25.win/internal/device/credit-out \
 **測試 2: 第二次 credit_out（計算 delta 並發放彩票）**
 ```bash
 curl -X POST https://win.tg25.win/internal/device/credit-out \
-  -H "X-Internal-Key: ***REMOVED***" \
+  -H "X-Internal-Key: REDACTED_S02" \
   -d '{"chip_id":"i767e3ieju7wncy2","cumulative_amount":80}'
 ```
 **結果**: ✅ `{"member_id":2,"ticket_count":30,"ticket_balance":31,"token_balance":89,"delta":30}`

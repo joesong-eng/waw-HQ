@@ -109,7 +109,7 @@ journalctl -u waw-kiosk-listener | grep -i 'cache\|device\|loaded'
 
 ```bash
 curl -X POST https://win.tg25.win/internal/kiosk/escrow \
-  -H "X-Internal-Key: ***REMOVED***" \
+  -H "X-Internal-Key: REDACTED_S02" \
   -H "Content-Type: application/json" \
   -d '{"kiosk_id":"kiosk_001","esp32_mac":"e072a1f73a78","amount":100,"event_id":"test_001"}'
 # 預期：200 OK，不是 404
