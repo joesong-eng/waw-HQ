@@ -137,7 +137,7 @@ cat /home/ubuntu/alliance/.env | grep CALLBACK_INTERNAL_KEY
 echo "配置中的金鑰：$CALLBACK_INTERNAL_KEY"
 
 # 2. 測試金鑰
-curl -H "X-Internal-Key: ***REMOVED***" \
+curl -H "X-Internal-Key: <PLACEHOLDER>" \
      -H "Content-Type: application/json" \
      http://localhost:8080/api/health -v
 
@@ -157,7 +157,7 @@ grep -r "X-Internal-Key\|INTERNAL_KEY" /home/ubuntu/alliance/src/
 cp /home/ubuntu/alliance/.env /home/ubuntu/alliance/.env.backup
 
 # 2. 更新金鑰
-sed -i 's/CALLBACK_INTERNAL_KEY=.*/CALLBACK_INTERNAL_KEY=***REMOVED***/' /home/ubuntu/alliance/.env
+sed -i 's/CALLBACK_INTERNAL_KEY=.*/CALLBACK_INTERNAL_KEY=<PLACEHOLDER>/' /home/ubuntu/alliance/.env
 
 # 3. 重啟服務
 systemctl restart alliance-api
@@ -409,7 +409,7 @@ fi
 
 # 測試認證
 auth_response=$(curl -s -w "%{http_code}" \
-    -H "X-Internal-Key: ***REMOVED***" \
+    -H "X-Internal-Key: <PLACEHOLDER>" \
     http://localhost:8080/api/test -o /dev/null)
 echo "  認證測試：HTTP $auth_response"
 echo ""

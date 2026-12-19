@@ -59,10 +59,10 @@ mysql -u root -p -e "SHOW DATABASES;"
 cat /home/ubuntu/tg25-infra/api/credit-relay/.env
 
 # 2. 正確金鑰配置
-CALLBACK_INTERNAL_KEY=***REMOVED***
+CALLBACK_INTERNAL_KEY=<PLACEHOLDER>
 
 # 3. 正確 Header 名稱
-X-Internal-Key: ***REMOVED***
+X-Internal-Key: <PLACEHOLDER>
 ```
 
 ### 防坑規則

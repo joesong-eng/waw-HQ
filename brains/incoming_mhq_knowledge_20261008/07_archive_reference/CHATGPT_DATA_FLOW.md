@@ -143,7 +143,7 @@ WAW 系統的資料流程依照業務型態區分為兩大體系、四條獨立�
 [Member 後端]
        │ 6. 呼叫 Infra 內部觸發端點
        │ POST https://api.tg25.win/api/device/trigger-pulse
-       │ Header: X-Internal-Key: ***REMOVED***
+       │ Header: X-Internal-Key: <PLACEHOLDER>
        │ Payload: {"chip_id": "iot002", "count": 2, "action": "assign_credit"}
        ▼
 [Infra API (api.tg25.win)]
@@ -284,7 +284,7 @@ SignalHub 針對第三方遊戲商 (如小猴) 實作強韌的重試機制，由
 \`\`\`bash
 curl -X POST "https://signal.tg25.win/api/internal/signal/event" \
   -H "Content-Type: application/json" \
-  -H "X-Internal-Key: ***REMOVED***" \
+  -H "X-Internal-Key: <PLACEHOLDER>" \
   -d '{
     "chip_id": "df1e4c4b1105",
     "pin": "UI1",

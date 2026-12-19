@@ -39,7 +39,7 @@
 ```javascript
 Broker:   wss://mqtt.tg25.win/mqtt-ws/
 User:     backend_user
-Password: backend_mqtt_2024
+Password: <PLACEHOLDER>
 Subscribe: device/#
 ```
 

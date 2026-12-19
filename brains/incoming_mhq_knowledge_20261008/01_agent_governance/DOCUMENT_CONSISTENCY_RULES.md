@@ -21,7 +21,7 @@
 
 **核心決策**:
 - ✅ 統一使用 `X-Internal-Key` header
-- ✅ 值為 `***REMOVED***`
+- ✅ 值為 `<PLACEHOLDER>`
 - ✅ 認證失敗回傳 **401**（不是 403）
 - ❌ 不再使用 `X-API-Key`、`X-Api-Key`
 

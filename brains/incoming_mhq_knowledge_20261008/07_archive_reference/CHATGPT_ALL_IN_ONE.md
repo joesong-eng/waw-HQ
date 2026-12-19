@@ -425,9 +425,9 @@ WAW (wawIoT) 是一套軟硬體高度整合的遊藝場/街機與物聯網點數
 
 ### 5.3 跨服務內部驗證 (Service-to-Service Auth) 【已驗證】
 - **內部 Webhook 通訊**：Member ↔ Infra ↔ SignalHub 內部 API 呼叫，必須在 HTTP Header 附帶：
-  `X-Internal-Key: ***REMOVED***`
+  `X-Internal-Key: <PLACEHOLDER>`
 - **Infra 設備 API 授權**：呼叫 `api.tg25.win/api/device/...` 時，附帶：
-  `X-API-Key: ***REMOVED***`
+  `X-API-Key: <PLACEHOLDER>`
 - **第三方 Webhook 簽名防偽 (HMAC-SHA256)**：
   - Header：`X-WAW-Signature: sha256={hash}`
   - 簽名計算方式：使用共享密鑰對 `timestamp + "." + raw_payload` 進行雜湊，防止重放攻擊 (Replay Attack)。
@@ -830,7 +830,7 @@ WAW 系統的資料流程依照業務型態區分為兩大體系、四條獨立�
 [Member 後端]
        │ 6. 呼叫 Infra 內部觸發端點
        │ POST https://api.tg25.win/api/device/trigger-pulse
-       │ Header: X-Internal-Key: ***REMOVED***
+       │ Header: X-Internal-Key: <PLACEHOLDER>
        │ Payload: {"chip_id": "iot002", "count": 2, "action": "assign_credit"}
        ▼
 [Infra API (api.tg25.win)]
@@ -971,7 +971,7 @@ SignalHub 針對第三方遊戲商 (如小猴) 實作強韌的重試機制，由
 \`\`\`bash
 curl -X POST "https://signal.tg25.win/api/internal/signal/event" \
   -H "Content-Type: application/json" \
-  -H "X-Internal-Key: ***REMOVED***" \
+  -H "X-Internal-Key: <PLACEHOLDER>" \
   -d '{
     "chip_id": "df1e4c4b1105",
     "pin": "UI1",

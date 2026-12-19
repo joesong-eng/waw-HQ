@@ -163,9 +163,9 @@ WAW (wawIoT) 是一套軟硬體高度整合的遊藝場/街機與物聯網點數
 
 ### 5.3 跨服務內部驗證 (Service-to-Service Auth) 【已驗證】
 - **內部 Webhook 通訊**：Member ↔ Infra ↔ SignalHub 內部 API 呼叫，必須在 HTTP Header 附帶：
-  `X-Internal-Key: ***REMOVED***`
+  `X-Internal-Key: <PLACEHOLDER>`
 - **Infra 設備 API 授權**：呼叫 `api.tg25.win/api/device/...` 時，附帶：
-  `X-API-Key: ***REMOVED***`
+  `X-API-Key: <PLACEHOLDER>`
 - **第三方 Webhook 簽名防偽 (HMAC-SHA256)**：
   - Header：`X-WAW-Signature: sha256={hash}`
   - 簽名計算方式：使用共享密鑰對 `timestamp + "." + raw_payload` 進行雜湊，防止重放攻擊 (Replay Attack)。

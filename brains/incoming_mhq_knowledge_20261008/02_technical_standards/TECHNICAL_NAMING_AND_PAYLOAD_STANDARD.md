@@ -64,7 +64,7 @@
 | **Alliance 代理商站** | `Alliance` | `ali.tg25.win` | `80` (HTTP), `443` (HTTPS) | HTTPS / Web Session |
 
 ### HTTP Header 內部驗證安全規範
-* **內部 Webhook Header**：`X-Internal-Key: ***REMOVED***` (驗證 verify.internal.key 中間件)
+* **內部 Webhook Header**：`X-Internal-Key: <PLACEHOLDER>` (驗證 verify.internal.key 中間件)
 * **平板端 API Header**：`Authorization: Bearer {ihub_token}` (驗證 verify.ihub.token 中間件)
 
 ---

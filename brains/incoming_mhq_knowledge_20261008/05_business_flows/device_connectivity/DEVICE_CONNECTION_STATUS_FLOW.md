@@ -77,7 +77,7 @@ GPIO 活動檢測 (200ms 防抖)
 **排除步驟**:
 ```bash
 # 1. 檢查 Infra API
-curl -H 'X-Internal-Key: ***REMOVED***' https://api.tg25.win/api/device/online-status
+curl -H 'X-Internal-Key: <PLACEHOLDER>' https://api.tg25.win/api/device/online-status
 
 # 2. 檢查 MQTT Broker 狀態  
 mosquitto_sub -h mqtt.tg25.win -t "device/+/status" -v

@@ -137,7 +137,7 @@
 ### ℹ️ 觀察
 
 1. `mqtt/scripts/migrate_iot_to_v9.py` 硬編碼兩個 DB 密碼，已提交進版本庫
-2. `device.py` 行 35 硬編碼 `INTERNAL_API_KEY = "***REMOVED***"`，key 變換後此端點成漏洞
+2. `device.py` 行 35 硬編碼 `INTERNAL_API_KEY = "<PLACEHOLDER>"`，key 變換後此端點成漏洞
 3. `BROADCAST_ENABLED = True` 但函數說明「暫時禁用」，廣播目標 `wawv8.tg25.win` 可能已不存在
 4. `kiosk_bridge.py` 與 `listener.py` 中 Kiosk 處理邏輯可能重疊，若同時運行有事件重複處理風險
 5. `/api/kiosk/token` bridge 在 FastAPI async 環境使用同步 `requests`，阻塞 event loop

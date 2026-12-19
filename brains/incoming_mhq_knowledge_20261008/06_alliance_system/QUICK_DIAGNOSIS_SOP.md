@@ -60,7 +60,7 @@ mysql -u root -p -e "USE alliance_db; SHOW TABLES;"
 ```bash
 # 診斷步驟
 1. 確認金鑰：cat /home/ubuntu/alliance/.env | grep CALLBACK_INTERNAL_KEY
-2. 測試呼叫：curl -H "X-Internal-Key: ***REMOVED***" http://localhost:8080/api/health
+2. 測試呼叫：curl -H "X-Internal-Key: <PLACEHOLDER>" http://localhost:8080/api/health
 3. 檢查日誌：tail -50 /var/log/alliance/access.log
 ```
 
@@ -169,7 +169,7 @@ REDIS_PORT=6379
 MQTT_HOST=localhost
 MQTT_PORT=1883
 
-CALLBACK_INTERNAL_KEY=***REMOVED***
+CALLBACK_INTERNAL_KEY=<PLACEHOLDER>
 LOG_LEVEL=INFO
 LOG_PATH=/var/log/alliance/
 ENVEOF

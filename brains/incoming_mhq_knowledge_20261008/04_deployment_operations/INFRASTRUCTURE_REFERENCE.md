@@ -527,7 +527,7 @@ ssh infra "sudo journalctl -u mqtt-listener --since '24 hours ago' --no-pager | 
 
 **步驟 3：檢查資料庫更新**
 ```bash
-ssh infra "mysql -u iot_user -p***REMOVED*** iotv9 -e \"SELECT chip_id, status, last_seen_at FROM devices WHERE chip_id='{chip_id}';\""
+ssh infra "mysql -u iot_user -p<PLACEHOLDER> iotv9 -e \"SELECT chip_id, status, last_seen_at FROM devices WHERE chip_id='{chip_id}';\""
 ```
 
 ### 認證說明

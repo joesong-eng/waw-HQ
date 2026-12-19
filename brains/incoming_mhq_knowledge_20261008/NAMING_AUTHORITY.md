@@ -61,8 +61,8 @@
 | Infra API 端點 | `05_business_flows/kiosk_v0_exchange/KIOSK_EXCHANGE_FLOW.md` 第七節 |
 | Member API 端點 | `05_business_flows/kiosk_v0_exchange/KIOSK_EXCHANGE_FLOW.md` 第七節 |
 | iHub Server API 端點 | `.kiro/specs/bill-acceptor-simulator/design.md` |
-| `X-Internal-Key` header | `05_business_flows/kiosk_v0_exchange/KIOSK_EXCHANGE_FLOW.md` | 內部服務間驗證（Member ↔ Infra webhook），值：`***REMOVED***` |
-| `X-API-Key`（Infra device API） | `iotv9.auth_keys`（id=4，key_code=`***REMOVED***`） | 呼叫 `api.tg25.win/api/device/...` 用，值：`***REMOVED***` |
+| `X-Internal-Key` header | `05_business_flows/kiosk_v0_exchange/KIOSK_EXCHANGE_FLOW.md` | 內部服務間驗證（Member ↔ Infra webhook），值：`<PLACEHOLDER>` |
+| `X-API-Key`（Infra device API） | `iotv9.auth_keys`（id=4，key_code=`<PLACEHOLDER>`） | 呼叫 `api.tg25.win/api/device/...` 用，值：`<PLACEHOLDER>` |
 | `reason`（session end）可能值 | `05_business_flows/kiosk_v0_exchange/KIOSK_EXCHANGE_FLOW.md` |
 
 ### 資料庫表
