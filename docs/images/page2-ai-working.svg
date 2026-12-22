@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="100%" height="100%">
+  <defs>
+    <filter id="glow2" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <style>
+      .bg { fill: #F8FAFC; stroke: #E2E8F0; stroke-width: 2; }
+      .label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-weight: 700; font-size: 14px; fill: #334155; }
+      .sublabel { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-weight: 500; font-size: 12px; fill: #64748B; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-weight: 800; font-size: 18px; fill: #0F172A; }
+
+      /* 1. Task from user (x:380,y:230) -> Local AI (x:165,y:230) */
+      @keyframes taskFly {
+        0%, 5% { opacity: 0; transform: translate(380px, 230px) scale(0.6); }
+        10%, 18% { opacity: 1; transform: translate(220px, 220px) scale(1); }
+        22%, 100% { opacity: 0; transform: translate(165px, 230px) scale(0.6); }
+      }
+      .task-fly { animation: taskFly 7s ease-in-out infinite; }
+
+      /* 2. Local AI confused "?" */
+      @keyframes confusedQ {
+        0%, 20% { opacity: 0; transform: translateY(5px); }
+        24%, 36% { opacity: 1; transform: translateY(0px); }
+        40%, 100% { opacity: 0; transform: translateY(-5px); }
+      }
+      .confused-q { animation: confusedQ 7s ease-in-out infinite; }
+
+      /* 3. Local AI sends Question + Cookie to Web AI */
+      @keyframes askWeb {
+        0%, 36% { opacity: 0; transform: translate(185px, 200px) scale(0.5); }
+        42% { opacity: 1; transform: translate(390px, 120px) scale(1.1); }
+        52% { opacity: 1; transform: translate(600px, 165px) scale(0.9); }
+        56%, 100% { opacity: 0; transform: translate(600px, 165px) scale(0.5); }
+      }
+      .ask-web { animation: askWeb 7s ease-in-out infinite; }
+
+      /* 4. Web AI sends Answer (Lightbulb) back to Local AI */
+      @keyframes answerBack {
+        0%, 54% { opacity: 0; transform: translate(600px, 165px) scale(0.5); }
+        60% { opacity: 1; transform: translate(390px, 130px) scale(1.15); }
+        68% { opacity: 1; transform: translate(185px, 200px) scale(1); }
+        72%, 100% { opacity: 0; transform: translate(185px, 200px) scale(0.6); }
+      }
+      .answer-back { animation: answerBack 7s ease-in-out infinite; }
+
+      /* 5. Local AI working hard (arms wiggle) */
+      @keyframes workLeftArm {
+        0%, 68% { transform: rotate(0deg); }
+        72%, 76%, 80%, 84% { transform: rotate(-28deg); }
+        74%, 78%, 82%, 86% { transform: rotate(15deg); }
+        90%, 100% { transform: rotate(0deg); }
+      }
+      @keyframes workRightArm {
+        0%, 68% { transform: rotate(0deg); }
+        72%, 76%, 80%, 84% { transform: rotate(28deg); }
+        74%, 78%, 82%, 86% { transform: rotate(-15deg); }
+        90%, 100% { transform: rotate(0deg); }
+      }
+      .arm-l { transform-box: fill-box; transform-origin: 90% 10%; animation: workLeftArm 7s ease-in-out infinite; }
+      .arm-r { transform-box: fill-box; transform-origin: 10% 10%; animation: workRightArm 7s ease-in-out infinite; }
+
+      /* 6. Sparks while working */
+      @keyframes workSparks {
+        0%, 70% { opacity: 0; transform: scale(0.5); }
+        74%, 84% { opacity: 1; transform: scale(1.1); }
+        88%, 100% { opacity: 0; transform: scale(0.5); }
+      }
+      .work-sparks { transform-box: fill-box; transform-origin: center; animation: workSparks 7s ease-in-out infinite; }
+
+      /* 7. Done package to user */
+      @keyframes doneFly {
+        0%, 84% { opacity: 0; transform: translate(185px, 230px) scale(0.7); }
+        90%, 96% { opacity: 1; transform: translate(345px, 225px) scale(1.1); }
+        100% { opacity: 0; transform: translate(345px, 225px) scale(0.8); }
+      }
+      .done-fly { animation: doneFly 7s ease-in-out infinite; }
+
+      /* 8. user Happy Star */
+      @keyframes happyStar {
+        0%, 88% { opacity: 0; transform: scale(0.5); }
+        92%, 98% { opacity: 1; transform: scale(1.15); }
+        100% { opacity: 0; transform: scale(0.8); }
+      }
+      .happy-star { transform-box: fill-box; transform-origin: center; animation: happyStar 7s ease-in-out infinite; }
+
+      /* 每一輪結束淡出、下一輪淡入，讓使用者看得出來「這輪結束了，重新開始」 */
+      @keyframes sceneFade {
+        0% { opacity: 0; }
+        6%, 92% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+      .scene { animation: sceneFade 7s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <!-- Card Background -->
+  <g class="scene">
+  <rect x="8" y="8" width="784" height="404" rx="18" class="bg" />
+  <text x="32" y="42" class="title">2. 開始工作：本地 AI 帶登入資料問外部網頁模型，拿到答案後動手完工</text>
+
+  <!-- Floor -->
+  <line x1="40" y1="340" x2="760" y2="340" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round" />
+
+  <!-- ================= LEFT: LOCAL AI (Powered with Cookie) ================= -->
+  <g id="local-ai-2" transform="translate(80, 165)">
+    <!-- Legs -->
+    <rect x="42" y="135" width="12" height="38" rx="6" fill="#475569" />
+    <rect x="76" y="135" width="12" height="38" rx="6" fill="#475569" />
+    <rect x="36" y="167" width="22" height="8" rx="4" fill="#334155" />
+    <rect x="72" y="167" width="22" height="8" rx="4" fill="#334155" />
+
+    <!-- Arms (Animated for working) -->
+    <g class="arm-l">
+      <path d="M 30 85 Q 8 100 18 125" fill="none" stroke="#3B82F6" stroke-width="11" stroke-linecap="round" />
+      <circle cx="18" cy="126" r="7" fill="#1D4ED8" />
+    </g>
+    <g class="arm-r">
+      <path d="M 100 85 Q 122 100 112 125" fill="none" stroke="#3B82F6" stroke-width="11" stroke-linecap="round" />
+      <circle cx="112" cy="126" r="7" fill="#1D4ED8" />
+    </g>
+
+    <!-- Body -->
+    <rect x="30" y="72" width="70" height="68" rx="14" fill="#3B82F6" />
+    <rect x="42" y="86" width="46" height="34" rx="8" fill="#1E293B" />
+    <!-- Cookie badge inside -->
+    <rect x="46" y="92" width="38" height="22" rx="5" fill="#F59E0B" />
+    <text x="65" y="107" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="9" fill="#FFFFFF">COOKIE</text>
+
+    <!-- Head -->
+    <rect x="38" y="22" width="54" height="44" rx="12" fill="#60A5FA" />
+    <line x1="65" y1="22" x2="65" y2="8" stroke="#3B82F6" stroke-width="4" />
+    <circle cx="65" cy="6" r="5" fill="#F59E0B" />
+    <circle cx="53" cy="44" r="6" fill="#E0F2FE" />
+    <circle cx="77" cy="44" r="6" fill="#E0F2FE" />
+
+    <!-- Confused "???" -->
+    <g class="confused-q">
+      <rect x="86" y="2" width="42" height="26" rx="13" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2" />
+      <text x="107" y="20" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="14" fill="#D97706">???</text>
+    </g>
+
+    <!-- Working Sparks -->
+    <g class="work-sparks">
+      <path d="M 12 72 L 2 62 M 118 72 L 128 62 M 65 -8 L 65 -18" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" />
+    </g>
+
+    <text x="65" y="198" text-anchor="middle" class="label">本地 AI</text>
+    <text x="65" y="214" text-anchor="middle" class="sublabel">拿到答案後動手完工</text>
+  </g>
+
+  <!-- ================= CENTER: XIAO MING (Facing Left toward Local AI) ================= -->
+  <g id="xiao-ming-2" transform="translate(340, 175)">
+    <rect x="55" y="105" width="90" height="8" rx="4" fill="#94A3B8" />
+    <rect x="95" y="113" width="10" height="52" fill="#CBD5E1" />
+    <path d="M 75 105 L 115 105 L 125 75 L 85 75 Z" fill="#334155" />
+    <rect x="65" y="102" width="52" height="4" rx="2" fill="#475569" />
+
+    <!-- Body & Head facing left -->
+    <rect x="20" y="75" width="44" height="58" rx="14" fill="#0F766E" />
+    <circle cx="42" cy="46" r="22" fill="#FDBA74" />
+    <path d="M 64 42 Q 62 20 39 22 Q 20 22 20 42 Q 32 32 64 42 Z" fill="#1E293B" />
+    <!-- Eye facing left -->
+    <circle cx="32" cy="46" r="3" fill="#1E293B" />
+    <!-- Left-reaching arm handing task -->
+    <path d="M 26 90 L -6 88" stroke="#0F766E" stroke-width="11" stroke-linecap="round" />
+    <circle cx="-8" cy="88" r="6" fill="#FDBA74" />
+
+    <!-- Happy Star when Done -->
+    <g class="happy-star" filter="url(#glow2)">
+      <circle cx="42" cy="8" r="14" fill="#10B981" />
+      <path d="M 36 8 L 40 12 L 48 4" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <text x="45" y="188" text-anchor="middle" class="label">你（使用者）</text>
+    <text x="45" y="204" text-anchor="middle" class="sublabel">交付工作與驗收成果</text>
+  </g>
+
+  <!-- ================= RIGHT: WEB AI ================= -->
+  <g id="web-ai-2" transform="translate(530, 105)">
+    <rect x="0" y="0" width="210" height="165" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <path d="M 0 12 Q 0 0 12 0 L 198 0 Q 210 0 210 12 L 210 32 L 0 32 Z" fill="#6366F1" />
+    <text x="105" y="20" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="12" fill="#FFFFFF">外部網頁模型（可陸續增加）</text>
+
+    <path d="M 75 95 Q 58 95 58 80 Q 58 66 72 65 Q 78 48 98 48 Q 120 48 125 64 Q 140 66 140 80 Q 140 95 123 95 Z" fill="#EDE9FE" stroke="#8B5CF6" stroke-width="3" />
+    <circle cx="99" cy="74" r="8" fill="#8B5CF6" />
+    <text x="105" y="118" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="11" fill="#6366F1">Gemini ｜ ChatGPT ｜ DeepSeek</text>
+    <text x="105" y="134" text-anchor="middle" font-family="sans-serif" font-weight="500" font-size="10" fill="#64748B">可問的外部網頁模型，之後還會加</text>
+
+    <text x="105" y="258" text-anchor="middle" class="label">外部網頁模型</text>
+    <text x="105" y="274" text-anchor="middle" class="sublabel">提供解答與建議（不是決策）</text>
+  </g>
+
+  <!-- ================= MOVING OBJECTS ================= -->
+  <!-- 1. Task Document -->
+  <g class="task-fly">
+    <rect x="-20" y="-14" width="40" height="28" rx="5" fill="#FFFFFF" stroke="#475569" stroke-width="2" />
+    <text x="0" y="4" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="10" fill="#334155">TASK</text>
+  </g>
+
+  <!-- 2. Ask Web AI (Cookie + ?) -->
+  <g class="ask-web" filter="url(#glow2)">
+    <rect x="-26" y="-14" width="52" height="28" rx="8" fill="#F59E0B" />
+    <text x="0" y="4" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="9" fill="#FFFFFF">Cookie + ?</text>
+  </g>
+
+  <!-- 3. Answer Back (Lightbulb) -->
+  <g class="answer-back" filter="url(#glow2)">
+    <circle cx="0" cy="0" r="18" fill="#8B5CF6" />
+    <text x="0" y="5" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="12" fill="#FFFFFF">解法!</text>
+  </g>
+
+  <!-- 4. Done Package -->
+  <g class="done-fly" filter="url(#glow2)">
+    <rect x="-26" y="-14" width="52" height="28" rx="6" fill="#10B981" />
+    <text x="0" y="4" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="11" fill="#FFFFFF">完工 ✓</text>
+  </g>
+  </g>
+</svg>
