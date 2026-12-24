@@ -1,8 +1,11 @@
 # Agent Governance 知識庫
 
-> **版本**: 3.0  
-> **最後更新**: 2026-05-19  
-> **維護者**: HQ
+> **版本**: 4.0（2026-12-22 徹底修訂，工單 T-CHAT-1797875846380-d8so6）
+> **最後更新**: 2026-12-22
+> **維護者**: HQ（總指揮；舊稱 vHQ 已廢止）
+> **優先序**: 本目錄為 HQ 訓練文件第五層（見根目錄 `AGENTS.md` §0-0）。與根目錄 `AGENTS.md`、`agents/hq/AGENTS.md` 或 Joe 最新裁定衝突時，以後三者為準。
+> **現行派工**: 指揮部聊天室 DISPATCH 記號（見根目錄 `AGENTS.md` §3.3）；舊 Redis／Markdown 信箱／Kiro steering symlink／Chat Bridge 敘述均為歷史，待逐份清理，不得據以派工。
+> **舊命名文件**: `VHQ_ARCHITECTURE_AND_STANDARDS_SUMMARY.md`、`VHQ_OPERATIONAL_STANDARD.md`、`VHQ_INTERNAL_PLAYBOOK.md`、`SYSTEM_FIX_PLAN_20260528.md`、`PHASED_ROLLOUT_PLAN_20260528.md` 為歷史文件，改名／封存待 Joe 核准（刪檔屬不可逆，不自行執行）。
 
 ---
 
