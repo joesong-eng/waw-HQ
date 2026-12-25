@@ -108,3 +108,9 @@ node_modules/
 
 # SIMPOJ bot 編制（執行期資料，各專案不同，不進 git）
 agents/bots.json
+# === Added by security cleanup 2026-12-25 ===
+# 備份／暫存檔（不進版控）
+*.bak-*
+.simpoj-deploy-backup/
+control/backup-*/
+control/backup-*.json
