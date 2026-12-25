@@ -95,7 +95,7 @@ print_help() {
   task <agent> <id> "<desc>"    標準派發任務至指定 Agent 信箱 (觸發 Redis 通知)
   task <agent> <id> --file <f>  以既有 Markdown 檔案進行派工
   report <agent> [lines]        查看指定 Agent 最新回報內容 (預設 40 行)
-  deploy <agent> [--dry-run]    依據 manifest 執行遠端精緻化標準部署
+  deploy <agent> [--dry-run]    依據 manifest 執行遠端精緻化標準部署（需遠端免密 sudo -n，見 docs/DEPLOY_RUNBOOK.md）
   remote <agent> "<cmd>"        在指定 Agent 的遠端目錄執行 SSH 指令
   health [agent]                執行宣告式健康檢查 (HTTP/Service)
   close <agent|hq> <key>        將指定 Agent 或 HQ 已結案工單歸檔
@@ -301,17 +301,24 @@ shq() {
     python3 -c 'import shlex, sys; print(shlex.quote(sys.argv[1]))' "$1"
 }
 
-# 將指令中的 php artisan（含裸指令或 sudo -u 其他帳號）一律正規化為 sudo -u <owner> 執行
+# 將指令中的 php artisan（含裸指令、絕對路徑、帶 -n 或 -u 的 sudo 包裝）一律正規化為 sudo -n -u <owner> 執行
 wrap_artisan_command() {
     local command="$1"
     local owner="$2"
     python3 - "${command}" "${owner}" <<'PY'
+import os
 import re
 import sys
 
 cmd, owner = sys.argv[1], sys.argv[2]
-pattern = re.compile(r"(?:sudo\s+(?:-u\s+[^\s]+\s+)?)?(php(?:[0-9.]*)?)\s+artisan\b")
-print(pattern.sub(lambda m: f"sudo -u {owner} {m.group(1)} artisan", cmd))
+if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]*", owner):
+    sys.stderr.write("❌ wrap_artisan_command: 非法的擁有者帳號\n")
+    sys.exit(2)
+pattern = re.compile(
+    r"(?:\bsudo(?:\s+(?:-n|-H|-E|-k|-i|-s|-u\s+\S+|--user(?:=\S+|\s+\S+)))+)?\s*"
+    r"(?P<php>(?:/[^\s;&|]+/)?php(?:[0-9.]+)?)\s+artisan\b"
+)
+print(pattern.sub(lambda m: f"sudo -n -u {owner} {os.path.basename(m.group('php'))} artisan", cmd))
 PY
 }
 
@@ -370,14 +377,20 @@ MOD=${q_mod}
 B_TYPE=${q_btype}
 REQ_KEYS=${key_array}
 
-if ! sudo test -f "\${ENV_FILE}"; then
+# 非互動 SSH 無法輸入密碼：preflight 所有 sudo 一律加 -n，並先統一確認免密 sudo 可用
+if ! sudo -n true 2>/dev/null; then
+    echo "❌ [Preflight] 遠端免密 sudo（sudo -n）不可用：部署帳號必須在目標主機 sudoers 設定 NOPASSWD，非互動部署無法輸入密碼，拒絕繼續" >&2
+    exit 19
+fi
+
+if ! sudo -n test -f "\${ENV_FILE}"; then
     if [ "\${B_TYPE}" = "laravel" ] || [ "\${#REQ_KEYS[@]}" -gt 0 ]; then
         echo "❌ [Preflight] 找不到必要環境設定檔: \${ENV_FILE}" >&2
         exit 20
     fi
-    OWNER="\$(sudo stat -c %U "\${REMOTE_DIR}" 2>/dev/null || true)"
+    OWNER="\$(sudo -n stat -c %U "\${REMOTE_DIR}" 2>/dev/null || true)"
 else
-    OWNER="\$(sudo stat -c %U "\${ENV_FILE}" 2>/dev/null || true)"
+    OWNER="\$(sudo -n stat -c %U "\${ENV_FILE}" 2>/dev/null || true)"
 fi
 
 if [ -z "\${OWNER}" ] || [ "\${OWNER}" = "root" ] || ! [[ "\${OWNER}" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*\$ ]]; then
@@ -385,11 +398,11 @@ if [ -z "\${OWNER}" ] || [ "\${OWNER}" = "root" ] || ! [[ "\${OWNER}" =~ ^[a-zA-
     exit 27
 fi
 
-if sudo test -f "\${ENV_FILE}"; then
+if sudo -n test -f "\${ENV_FILE}"; then
     MISSING=""
     for KEY_NAME in "\${REQ_KEYS[@]}"; do
-        if ! sudo grep -qE "^[[:space:]]*\${KEY_NAME}=[[:space:]]*[^[:space:]'\\"]" "\${ENV_FILE}" \\
-            && ! sudo grep -qE "^[[:space:]]*\${KEY_NAME}=[[:space:]]*(\\"[^\\"]+\\"|'[^']+')" "\${ENV_FILE}"; then
+        if ! sudo -n grep -qE "^[[:space:]]*\${KEY_NAME}=[[:space:]]*[^[:space:]'\\"]" "\${ENV_FILE}" \\
+            && ! sudo -n grep -qE "^[[:space:]]*\${KEY_NAME}=[[:space:]]*(\\"[^\\"]+\\"|'[^']+')" "\${ENV_FILE}"; then
             MISSING="\${MISSING} \${KEY_NAME}"
         fi
     done
@@ -398,26 +411,26 @@ if sudo test -f "\${ENV_FILE}"; then
         exit 21
     fi
 
-    if ! sudo -u "\${OWNER}" test -r "\${ENV_FILE}"; then
+    if ! sudo -n -u "\${OWNER}" test -r "\${ENV_FILE}"; then
         echo "❌ [Preflight] 站台擁有者 \${OWNER} 無法讀取環境設定檔（拒絕繼續部署）" >&2
         exit 22
     fi
 
     BACKUP_DIR="/var/backups/waw-env/\${MOD}"
-    if ! sudo install -d -m 0700 "\${BACKUP_DIR}"; then
+    if ! sudo -n install -d -m 0700 "\${BACKUP_DIR}"; then
         echo "❌ [Preflight] 無法建立受限備份目錄 \${BACKUP_DIR}" >&2
         exit 23
     fi
     BACKUP_FILE="\${BACKUP_DIR}/.env.\$(date +%Y%m%d_%H%M%S)_\$\$.bak"
-    if sudo test -e "\${BACKUP_FILE}"; then
+    if sudo -n test -e "\${BACKUP_FILE}"; then
         echo "❌ [Preflight] 備份檔名衝突，拒絕覆寫既有備份" >&2
         exit 24
     fi
-    if ! sudo cp -p "\${ENV_FILE}" "\${BACKUP_FILE}"; then
+    if ! sudo -n cp -p "\${ENV_FILE}" "\${BACKUP_FILE}"; then
         echo "❌ [Preflight] 環境設定檔備份失敗，中止部署" >&2
         exit 25
     fi
-    if ! sudo test -f "\${BACKUP_FILE}"; then
+    if ! sudo -n test -f "\${BACKUP_FILE}"; then
         echo "❌ [Preflight] 備份副本驗證失敗，中止部署" >&2
         exit 26
     fi
@@ -484,15 +497,15 @@ PY
         local preview_cmd
         while IFS= read -r preview_cmd; do
             [ -z "${preview_cmd}" ] && continue
-            echo "   [計畫 2/3] 部署指令預覽: $(wrap_artisan_command "${preview_cmd}" "<resolved_owner>")"
+            echo "   [計畫 2/3] 部署指令預覽: $(wrap_artisan_command "${preview_cmd}" "resolved_owner")"
         done <<< "${raw_list}"
         if [ -z "${raw_list}" ]; then
             echo "   [計畫 2/3] 部署指令預覽(fallback): git pull --ff-only origin main"
             if [ "${b_type}" = "laravel" ]; then
-                echo "   [計畫 2/3] 部署指令預覽(fallback): sudo -u <resolved_owner> php artisan config:cache"
+                echo "   [計畫 2/3] 部署指令預覽(fallback): $(wrap_artisan_command "php artisan config:cache" "resolved_owner")"
             fi
             if [ -n "${service}" ] && [ "${service}" != "none" ]; then
-                echo "   [計畫 2/3] 部署指令預覽(fallback): sudo systemctl restart ${service}"
+                echo "   [計畫 2/3] 部署指令預覽(fallback): sudo -n systemctl restart ${service}"
             fi
         fi
         echo "   [計畫 3/3] 部署後 Health Check：本機 curl HTTP GET（依 manifest expected_status）+ 必要時 systemctl is-active，任一失敗即非 0"
@@ -521,13 +534,13 @@ PY
         exit 1
     fi
 
-    # D：組裝部署腳本，所有 php artisan 強制 sudo -u <owner>，且執行前驗證可讀 .env
+    # D：組裝部署腳本，所有 php artisan 強制 sudo -n -u <owner>，且執行前驗證可讀 .env
     local q_env q_remote
     q_env=$(shq "${env_file}")
     q_remote=$(shq "${remote_path}")
     local deploy_script
     deploy_script="set -e"$'\n'"cd ${q_remote}"$'\n'
-    deploy_script+="sudo -u ${owner_user} test -r ${q_env}"$'\n'
+    deploy_script+="sudo -n -u ${owner_user} test -r ${q_env}"$'\n'
     local has_config_cache=0
     local cmd_line
     if [ -n "${raw_list}" ]; then
@@ -541,17 +554,17 @@ PY
     else
         deploy_script+="git pull --ff-only origin main"$'\n'
         if [ "${b_type}" = "laravel" ]; then
-            deploy_script+="sudo -u ${owner_user} php artisan config:cache"$'\n'
+            deploy_script+="$(wrap_artisan_command "php artisan config:cache" "${owner_user}")"$'\n'
             has_config_cache=1
         fi
         if [ -n "${service}" ] && [ "${service}" != "none" ]; then
-            deploy_script+="sudo systemctl restart ${service}"$'\n'
+            deploy_script+="sudo -n systemctl restart ${service}"$'\n'
         fi
     fi
 
     if [ "${has_config_cache}" = "1" ]; then
-        deploy_script+="sudo -u ${owner_user} test -r ${q_env}"$'\n'
-        deploy_script+="if ! (cd ${q_remote} && sudo -u ${owner_user} php -r '\$c = include \"bootstrap/cache/config.php\"; exit (isset(\$c[\"app\"][\"key\"]) && is_string(\$c[\"app\"][\"key\"]) && \$c[\"app\"][\"key\"] !== \"\") ? 0 : 1;'); then"$'\n'
+        deploy_script+="sudo -n -u ${owner_user} test -r ${q_env}"$'\n'
+        deploy_script+="if ! (cd ${q_remote} && sudo -n -u ${owner_user} php -r '\$c = include \"bootstrap/cache/config.php\"; exit (isset(\$c[\"app\"][\"key\"]) && is_string(\$c[\"app\"][\"key\"]) && \$c[\"app\"][\"key\"] !== \"\") ? 0 : 1;'); then"$'\n'
         deploy_script+="  echo '❌ config:cache 後 cached app.key 為空或不存在，部署失敗（未輸出任何值）' >&2"$'\n'
         deploy_script+="  exit 31"$'\n'
         deploy_script+="fi"$'\n'
@@ -590,18 +603,20 @@ cmd_remote() {
         echo "❌ Agent ${target} (${mod}) 無遠端伺服器配置。"; exit 1
     fi
 
-    # 若透過 remote 執行 php artisan，同樣強制解析站台擁有者並包裝 sudo -u
+    # 若透過 remote 執行 php artisan（不分 Laravel / 非 Laravel 模組），同樣強制解析站台擁有者並經 wrap_artisan_command 包裝
     case "${command}" in
         *artisan*)
-            local b_type env_file owner_user
+            local b_type env_file owner_user q_remote_env q_remote_dir
             b_type=$(get_agent_manifest_field "${mod}" "type")
             env_file="${remote_path}/.env"
-            owner_user=$(ssh -o BatchMode=yes "${ssh_host}" "sudo stat -c %U '${env_file}' 2>/dev/null || sudo stat -c %U '${remote_path}'" 2>/dev/null | tr -d '[:space:]')
+            q_remote_env=$(shq "${env_file}")
+            q_remote_dir=$(shq "${remote_path}")
+            owner_user=$(ssh -o BatchMode=yes "${ssh_host}" "sudo -n stat -c %U ${q_remote_env} 2>/dev/null || sudo -n stat -c %U ${q_remote_dir}" 2>/dev/null | tr -d '[:space:]')
             if [ -z "${owner_user}" ] || [ "${owner_user}" = "root" ] || ! [[ "${owner_user}" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]]; then
-                echo "❌ 無法解析合法站台擁有者，拒絕執行 artisan 指令。"; exit 1
+                echo "❌ 無法解析合法站台擁有者（或遠端免密 sudo 不可用），拒絕執行 artisan 指令。"; exit 1
             fi
-            command=$(wrap_artisan_command "${command}" "${owner_user}")
-            command="sudo -u ${owner_user} test -r '${env_file}' && ${command}"
+            command=$(wrap_artisan_command "${command}" "${owner_user}") || exit 1
+            command="sudo -n -u ${owner_user} test -r ${q_remote_env} && ${command}"
             ;;
     esac
 
@@ -685,7 +700,7 @@ PY
             fail=1
         else
             printf "  - 守護服務 [%s]: " "${svc_to_check}"
-            if ssh -o BatchMode=yes -o ConnectTimeout=5 "${ssh_host}" "sudo systemctl is-active ${svc_to_check}" >/dev/null 2>&1; then
+            if ssh -o BatchMode=yes -o ConnectTimeout=5 "${ssh_host}" "sudo -n systemctl is-active ${svc_to_check}" >/dev/null 2>&1; then
                 echo "🟢 Active (運行中)"
             else
                 echo "🔴 Inactive 或無法探測（服務檢查失敗，回傳非 0）"

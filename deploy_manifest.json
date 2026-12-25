@@ -50,7 +50,7 @@
         "pnpm install && pnpm build",
         "sudo -u www php artisan migrate --force",
         "sudo -u www php artisan optimize:clear",
-        "sudo systemctl restart reverb"
+        "sudo -n systemctl restart reverb"
       ],
       "health_check": {
         "type": "http_and_service",
@@ -105,7 +105,7 @@
       "deploy_commands": [
         "git pull --ff-only origin main",
         "if [ -f mqtt/requirements.txt ]; then venv/bin/pip install -r mqtt/requirements.txt; else echo 'No listener dependency manifest; retaining the provisioned venv'; fi",
-        "sudo systemctl restart mqtt-listener"
+        "sudo -n systemctl restart mqtt-listener"
       ],
       "health_check": {
         "type": "service",
