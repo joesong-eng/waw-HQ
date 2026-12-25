@@ -296,6 +296,140 @@ cmd_report() {
     fi
 }
 
+# 安全單引號包裝（用於組裝遠端 bash 腳本字面）
+shq() {
+    python3 -c 'import shlex, sys; print(shlex.quote(sys.argv[1]))' "$1"
+}
+
+# 將指令中的 php artisan（含裸指令或 sudo -u 其他帳號）一律正規化為 sudo -u <owner> 執行
+wrap_artisan_command() {
+    local command="$1"
+    local owner="$2"
+    python3 - "${command}" "${owner}" <<'PY'
+import re
+import sys
+
+cmd, owner = sys.argv[1], sys.argv[2]
+pattern = re.compile(r"(?:sudo\s+(?:-u\s+[^\s]+\s+)?)?(php(?:[0-9.]*)?)\s+artisan\b")
+print(pattern.sub(lambda m: f"sudo -u {owner} {m.group(1)} artisan", cmd))
+PY
+}
+
+# 從 manifest 取得合併後的必填環境設定名稱（laravel 預設含 APP_KEY，只處理名稱）
+get_required_env_keys() {
+    local mod="$1"
+    local b_type="$2"
+    local raw_keys
+    raw_keys=$(get_agent_manifest_field "${mod}" "required_env_keys")
+    python3 - "${b_type}" "${raw_keys}" <<'PY'
+import json
+import re
+import sys
+
+b_type, raw = sys.argv[1], sys.argv[2]
+keys = ["APP_KEY"] if b_type == "laravel" else []
+try:
+    extra = json.loads(raw) if raw else []
+except json.JSONDecodeError:
+    extra = []
+if isinstance(extra, list):
+    keys.extend(k for k in extra if isinstance(k, str))
+seen = []
+for k in keys:
+    if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", k) and k not in seen:
+        seen.append(k)
+print(" ".join(seen))
+PY
+}
+
+# 產生部署前遠端護欄腳本：擁有者解析 -> 必填 key 名存在性（不印值）-> 擁有者可讀性 -> 保留權限/擁有者備份
+# stdout 最後一行輸出 DEPLOY_OWNER=<帳號>，其餘訊息走 stderr（不含任何設定值）
+build_preflight_script() {
+    local mod="$1"
+    local b_type="$2"
+    local remote_path="$3"
+    local env_file="$4"
+    local required_keys="$5"
+    local q_remote q_env q_mod q_btype
+    q_remote=$(shq "${remote_path}")
+    q_env=$(shq "${env_file}")
+    q_mod=$(shq "${mod}")
+    q_btype=$(shq "${b_type}")
+
+    local key_array="()"
+    local k
+    for k in ${required_keys}; do
+        key_array="${key_array%)} $(shq "${k}") )"
+    done
+
+    cat <<EOF
+set -u
+ENV_FILE=${q_env}
+REMOTE_DIR=${q_remote}
+MOD=${q_mod}
+B_TYPE=${q_btype}
+REQ_KEYS=${key_array}
+
+if ! sudo test -f "\${ENV_FILE}"; then
+    if [ "\${B_TYPE}" = "laravel" ] || [ "\${#REQ_KEYS[@]}" -gt 0 ]; then
+        echo "❌ [Preflight] 找不到必要環境設定檔: \${ENV_FILE}" >&2
+        exit 20
+    fi
+    OWNER="\$(sudo stat -c %U "\${REMOTE_DIR}" 2>/dev/null || true)"
+else
+    OWNER="\$(sudo stat -c %U "\${ENV_FILE}" 2>/dev/null || true)"
+fi
+
+if [ -z "\${OWNER}" ] || [ "\${OWNER}" = "root" ] || ! [[ "\${OWNER}" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*\$ ]]; then
+    echo "❌ [Preflight] 無法解析合法的站台擁有者（非空且非 root）" >&2
+    exit 27
+fi
+
+if sudo test -f "\${ENV_FILE}"; then
+    MISSING=""
+    for KEY_NAME in "\${REQ_KEYS[@]}"; do
+        if ! sudo grep -qE "^[[:space:]]*\${KEY_NAME}=[[:space:]]*[^[:space:]'\\"]" "\${ENV_FILE}" \\
+            && ! sudo grep -qE "^[[:space:]]*\${KEY_NAME}=[[:space:]]*(\\"[^\\"]+\\"|'[^']+')" "\${ENV_FILE}"; then
+            MISSING="\${MISSING} \${KEY_NAME}"
+        fi
+    done
+    if [ -n "\${MISSING}" ]; then
+        echo "❌ [Preflight] 環境設定缺少必填項目或值為空（僅列名稱，不顯示值）:\${MISSING}" >&2
+        exit 21
+    fi
+
+    if ! sudo -u "\${OWNER}" test -r "\${ENV_FILE}"; then
+        echo "❌ [Preflight] 站台擁有者 \${OWNER} 無法讀取環境設定檔（拒絕繼續部署）" >&2
+        exit 22
+    fi
+
+    BACKUP_DIR="/var/backups/waw-env/\${MOD}"
+    if ! sudo install -d -m 0700 "\${BACKUP_DIR}"; then
+        echo "❌ [Preflight] 無法建立受限備份目錄 \${BACKUP_DIR}" >&2
+        exit 23
+    fi
+    BACKUP_FILE="\${BACKUP_DIR}/.env.\$(date +%Y%m%d_%H%M%S)_\$\$.bak"
+    if sudo test -e "\${BACKUP_FILE}"; then
+        echo "❌ [Preflight] 備份檔名衝突，拒絕覆寫既有備份" >&2
+        exit 24
+    fi
+    if ! sudo cp -p "\${ENV_FILE}" "\${BACKUP_FILE}"; then
+        echo "❌ [Preflight] 環境設定檔備份失敗，中止部署" >&2
+        exit 25
+    fi
+    if ! sudo test -f "\${BACKUP_FILE}"; then
+        echo "❌ [Preflight] 備份副本驗證失敗，中止部署" >&2
+        exit 26
+    fi
+    echo "✅ [Preflight] 環境設定檔已備份至受限目錄（保留原擁有者與權限，未輸出內容）" >&2
+else
+    echo "ℹ️ [Preflight] 非 Laravel 且無必填 key，略過環境設定檔備份" >&2
+fi
+
+echo "DEPLOY_OWNER=\${OWNER}"
+EOF
+}
+
 cmd_deploy() {
     local target="$1"
     local flag="$2"
@@ -309,6 +443,9 @@ cmd_deploy() {
     local b_type=$(get_agent_manifest_field "${mod}" "type")
     local service=$(get_agent_manifest_field "${mod}" "service")
     local deploy_commands=$(get_agent_manifest_field "${mod}" "deploy_commands")
+    local env_file="${remote_path}/.env"
+    local required_keys
+    required_keys=$(get_required_env_keys "${mod}" "${b_type}")
 
     if [ -z "${ssh_host}" ]; then
         if [ "${b_type}" = "firmware" ]; then
@@ -318,50 +455,125 @@ cmd_deploy() {
         echo "❌ 在 deploy_manifest.json 中找不到 ${mod} 的 ssh_host 設定。"; exit 1
     fi
 
-    # Prefer the manifest's ordered commands so each service can declare its real runtime.
-    local remote_cmd="cd ${remote_path}"
-    local declared_commands
-    declared_commands=$(python3 - "${deploy_commands}" <<'PY'
-import json
-import sys
-
+    # 先以原始指令檢查是否含 config:cache（包裝前後皆可辨識）
+    local raw_list
+    raw_list=$(python3 - "${deploy_commands}" <<'PY'
+import json, sys
 try:
-    commands = json.loads(sys.argv[1])
+    cmds = json.loads(sys.argv[1])
 except (IndexError, json.JSONDecodeError):
-    commands = []
-
-print(" && ".join(command for command in commands if isinstance(command, str) and command))
+    cmds = []
+for c in cmds if isinstance(cmds, list) else []:
+    if isinstance(c, str) and c:
+        print(c)
 PY
 )
 
-    if [ -n "${declared_commands}" ]; then
-        remote_cmd="${remote_cmd} && ${declared_commands}"
-    else
-        remote_cmd="${remote_cmd} && git pull --ff-only origin main"
-        if [ -n "${service}" ] && [ "${service}" != "none" ]; then
-            remote_cmd="${remote_cmd} && sudo systemctl restart ${service}"
-        fi
-    fi
+    local preflight_script
+    preflight_script=$(build_preflight_script "${mod}" "${b_type}" "${remote_path}" "${env_file}" "${required_keys}")
 
     echo "🚀 [WaW Precision Deploy] 開始部署: ${target} (${mod})"
     echo "   目標主機: ${ssh_host}"
     echo "   遠端路徑: ${remote_path}"
     echo "   專案架構: ${b_type}"
     [ -n "${service}" ] && echo "   守護服務: ${service}"
-    echo "   執行腳本: ${remote_cmd}"
+    echo "   環境設定檔: ${env_file}（必填名稱檢查: ${required_keys:-無}）"
 
     if [ "${flag}" = "--dry-run" ]; then
+        echo "   [計畫 1/3] Preflight：解析擁有者(stat)、必填 key 名檢查(grep -q)、擁有者可讀性、sudo cp -p 至 /var/backups/waw-env/${mod}/"
+        local preview_cmd
+        while IFS= read -r preview_cmd; do
+            [ -z "${preview_cmd}" ] && continue
+            echo "   [計畫 2/3] 部署指令預覽: $(wrap_artisan_command "${preview_cmd}" "<resolved_owner>")"
+        done <<< "${raw_list}"
+        if [ -z "${raw_list}" ]; then
+            echo "   [計畫 2/3] 部署指令預覽(fallback): git pull --ff-only origin main"
+            if [ "${b_type}" = "laravel" ]; then
+                echo "   [計畫 2/3] 部署指令預覽(fallback): sudo -u <resolved_owner> php artisan config:cache"
+            fi
+            if [ -n "${service}" ] && [ "${service}" != "none" ]; then
+                echo "   [計畫 2/3] 部署指令預覽(fallback): sudo systemctl restart ${service}"
+            fi
+        fi
+        echo "   [計畫 3/3] 部署後 Health Check：本機 curl HTTP GET（依 manifest expected_status）+ 必要時 systemctl is-active，任一失敗即非 0"
         echo "🔍 [--dry-run 模式] 僅預檢指令，未連線執行。"
         exit 0
     fi
 
-    echo "📡 連線執行中..."
-    ssh -o BatchMode=yes -o ConnectTimeout=10 "${ssh_host}" "${remote_cmd}"
+    # A/B/D：在任何 pull/migrate/artisan 之前執行遠端備份與設定名檢查
+    echo "🛡️ [Preflight] 執行遠端環境設定備份與必要設定名檢查..."
+    local preflight_out preflight_rc
+    set +e
+    preflight_out=$(ssh -o BatchMode=yes -o ConnectTimeout=10 "${ssh_host}" 'bash -se' <<< "${preflight_script}" 2>&1)
+    preflight_rc=$?
+    set -e
+    [ -n "${preflight_out}" ] && echo "${preflight_out}"
+    if [ "${preflight_rc}" -ne 0 ]; then
+        echo "❌ Preflight 護欄阻斷部署（exit ${preflight_rc}），未執行任何 pull/migrate/artisan。"
+        log "[DEPLOY:ABORT] ${target} (${mod}) preflight rc=${preflight_rc}"
+        exit "${preflight_rc}"
+    fi
+
+    local owner_user
+    owner_user=$(printf '%s\n' "${preflight_out}" | grep '^DEPLOY_OWNER=' | tail -n 1 | cut -d= -f2-)
+    if [ -z "${owner_user}" ] || [ "${owner_user}" = "root" ] || ! [[ "${owner_user}" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]]; then
+        echo "❌ 無法確認站台擁有者帳號，拒絕執行部署。"
+        exit 1
+    fi
+
+    # D：組裝部署腳本，所有 php artisan 強制 sudo -u <owner>，且執行前驗證可讀 .env
+    local q_env q_remote
+    q_env=$(shq "${env_file}")
+    q_remote=$(shq "${remote_path}")
+    local deploy_script
+    deploy_script="set -e"$'\n'"cd ${q_remote}"$'\n'
+    deploy_script+="sudo -u ${owner_user} test -r ${q_env}"$'\n'
+    local has_config_cache=0
+    local cmd_line
+    if [ -n "${raw_list}" ]; then
+        while IFS= read -r cmd_line; do
+            [ -z "${cmd_line}" ] && continue
+            local wrapped
+            wrapped=$(wrap_artisan_command "${cmd_line}" "${owner_user}")
+            case "${cmd_line}" in *config:cache*) has_config_cache=1 ;; esac
+            deploy_script+="${wrapped}"$'\n'
+        done <<< "${raw_list}"
+    else
+        deploy_script+="git pull --ff-only origin main"$'\n'
+        if [ "${b_type}" = "laravel" ]; then
+            deploy_script+="sudo -u ${owner_user} php artisan config:cache"$'\n'
+            has_config_cache=1
+        fi
+        if [ -n "${service}" ] && [ "${service}" != "none" ]; then
+            deploy_script+="sudo systemctl restart ${service}"$'\n'
+        fi
+    fi
+
+    if [ "${has_config_cache}" = "1" ]; then
+        deploy_script+="sudo -u ${owner_user} test -r ${q_env}"$'\n'
+        deploy_script+="if ! (cd ${q_remote} && sudo -u ${owner_user} php -r '\$c = include \"bootstrap/cache/config.php\"; exit (isset(\$c[\"app\"][\"key\"]) && is_string(\$c[\"app\"][\"key\"]) && \$c[\"app\"][\"key\"] !== \"\") ? 0 : 1;'); then"$'\n'
+        deploy_script+="  echo '❌ config:cache 後 cached app.key 為空或不存在，部署失敗（未輸出任何值）' >&2"$'\n'
+        deploy_script+="  exit 31"$'\n'
+        deploy_script+="fi"$'\n'
+        deploy_script+="echo '✅ config:cache 後 cached app.key 非空驗證通過（未輸出值）'"$'\n'
+    fi
+
+    echo "📡 連線執行部署指令（站台擁有者: ${owner_user}）..."
+    if ! ssh -o BatchMode=yes -o ConnectTimeout=10 "${ssh_host}" 'bash -se' <<< "${deploy_script}"; then
+        echo "❌ 遠端部署指令執行失敗，部署中止（不寫入 DEPLOY:SUCCESS）。"
+        log "[DEPLOY:FAIL] ${target} (${mod}) remote command failed"
+        exit 1
+    fi
+
+    # C：必須健康檢查通過後才允許宣告部署成功
+    if ! cmd_health "${mod}"; then
+        echo "❌ 部署後健康檢查未通過，本次部署判定失敗（不寫入 DEPLOY:SUCCESS）。"
+        log "[DEPLOY:HEALTH_FAIL] ${target} (${mod}) on ${ssh_host}:${remote_path}"
+        exit 1
+    fi
+
     log "[DEPLOY:SUCCESS] ${target} (${mod}) on ${ssh_host}:${remote_path}"
     echo "✅ ${target} (${mod}) 部署完成！"
-
-    # 若有配置健康檢查，順便執行
-    cmd_health "${mod}"
 }
 
 cmd_remote() {
@@ -378,29 +590,114 @@ cmd_remote() {
         echo "❌ Agent ${target} (${mod}) 無遠端伺服器配置。"; exit 1
     fi
 
+    # 若透過 remote 執行 php artisan，同樣強制解析站台擁有者並包裝 sudo -u
+    case "${command}" in
+        *artisan*)
+            local b_type env_file owner_user
+            b_type=$(get_agent_manifest_field "${mod}" "type")
+            env_file="${remote_path}/.env"
+            owner_user=$(ssh -o BatchMode=yes "${ssh_host}" "sudo stat -c %U '${env_file}' 2>/dev/null || sudo stat -c %U '${remote_path}'" 2>/dev/null | tr -d '[:space:]')
+            if [ -z "${owner_user}" ] || [ "${owner_user}" = "root" ] || ! [[ "${owner_user}" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]]; then
+                echo "❌ 無法解析合法站台擁有者，拒絕執行 artisan 指令。"; exit 1
+            fi
+            command=$(wrap_artisan_command "${command}" "${owner_user}")
+            command="sudo -u ${owner_user} test -r '${env_file}' && ${command}"
+            ;;
+    esac
+
     echo "📡 [SSH ${ssh_host}] (${remote_path}) 執行: ${command}"
     ssh -o BatchMode=yes "${ssh_host}" "cd ${remote_path} && ${command}"
 }
 
 cmd_health() {
     local target="$1"
-    if [ -n "${target}" ]; then
-        local mod=$(agent_to_module "${target}")
-        local ssh_host=$(get_agent_manifest_field "${mod}" "ssh_host")
-        local service=$(get_agent_manifest_field "${mod}" "service")
-        
-        echo "🩺 [健康檢查] 檢查 Agent: ${target} (${mod})"
-        if [ -n "${service}" ] && [ -n "${ssh_host}" ]; then
-            printf "  - 守護服務 [%s]: " "${service}"
-            if ssh -o BatchMode=yes -o ConnectTimeout=5 "${ssh_host}" "sudo systemctl is-active ${service}" >/dev/null 2>&1; then
-                echo "🟢 Active (運行中)"
+    if [ -z "${target}" ]; then
+        echo "🩺 [健康檢查] 請指定 Agent，例如: ./dev_tools/waw_ops.sh health mina"
+        return 1
+    fi
+    local mod=$(agent_to_module "${target}")
+    local ssh_host=$(get_agent_manifest_field "${mod}" "ssh_host")
+    local service=$(get_agent_manifest_field "${mod}" "service")
+    local hc_json
+    hc_json=$(get_agent_manifest_field "${mod}" "health_check")
+
+    local hc_info
+    hc_info=$(python3 - "${hc_json}" <<'PY'
+import json, sys
+try:
+    hc = json.loads(sys.argv[1]) if sys.argv[1] else {}
+except json.JSONDecodeError:
+    hc = {}
+if not isinstance(hc, dict):
+    hc = {}
+hc_type = hc.get("type") or ""
+url = hc.get("url") or ""
+svc = hc.get("service") or ""
+exp = hc.get("expected_status", 200)
+if isinstance(exp, list):
+    exp_str = " ".join(str(x) for x in exp)
+else:
+    exp_str = str(exp)
+print(hc_type)
+print(url)
+print(svc)
+print(exp_str)
+PY
+)
+    local hc_type hc_url hc_service exp_status
+    hc_type=$(sed -n '1p' <<< "${hc_info}")
+    hc_url=$(sed -n '2p' <<< "${hc_info}")
+    hc_service=$(sed -n '3p' <<< "${hc_info}")
+    exp_status=$(sed -n '4p' <<< "${hc_info}")
+
+    local fail=0
+    echo "🩺 [健康檢查] 檢查 Agent: ${target} (${mod})"
+
+    # 實際發 HTTP GET：由執行 waw_ops.sh 的本機以 curl 直連 health_check.url（不跟隨轉址）
+    if [ "${hc_type}" = "http" ] || [ "${hc_type}" = "http_and_service" ]; then
+        if [ -z "${hc_url}" ]; then
+            echo "🔴 HTTP health check 失敗：manifest 未設定 health_check.url"
+            fail=1
+        else
+            local http_code
+            http_code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "${hc_url}" 2>/dev/null || true)
+            [ -z "${http_code}" ] && http_code="000"
+            local ok=0 es
+            for es in ${exp_status}; do
+                [ "${http_code}" = "${es}" ] && ok=1
+            done
+            if [ "${ok}" -ne 1 ]; then
+                echo "🔴 HTTP health check 失敗：GET ${hc_url} 實得狀態碼=${http_code}，預期=${exp_status}（不符即阻斷）"
+                fail=1
             else
-                echo "🔴 Inactive 或無法探測"
+                echo "🟢 HTTP GET ${hc_url} -> ${http_code}（符合預期 ${exp_status}）"
             fi
         fi
-    else
-        echo "🩺 [全域健康檢查] 請指定 Agent，例如: ./dev_tools/waw_ops.sh health mina"
     fi
+
+    local svc_to_check="${hc_service:-${service}}"
+    if [ "${hc_type}" = "service" ] || [ "${hc_type}" = "http_and_service" ] || { [ -z "${hc_type}" ] && [ -n "${service}" ] && [ "${service}" != "none" ]; }; then
+        if [ -z "${svc_to_check}" ] || [ "${svc_to_check}" = "none" ] || [ -z "${ssh_host}" ]; then
+            echo "🔴 Service health check 失敗：缺少有效 service 或 ssh_host"
+            fail=1
+        elif ! [[ "${svc_to_check}" =~ ^[a-zA-Z0-9@_.:-]+$ ]]; then
+            echo "🔴 Service health check 失敗：service 名稱不合法"
+            fail=1
+        else
+            printf "  - 守護服務 [%s]: " "${svc_to_check}"
+            if ssh -o BatchMode=yes -o ConnectTimeout=5 "${ssh_host}" "sudo systemctl is-active ${svc_to_check}" >/dev/null 2>&1; then
+                echo "🟢 Active (運行中)"
+            else
+                echo "🔴 Inactive 或無法探測（服務檢查失敗，回傳非 0）"
+                fail=1
+            fi
+        fi
+    fi
+
+    if [ "${fail}" -ne 0 ]; then
+        return 1
+    fi
+    return 0
 }
 
 cmd_test() {

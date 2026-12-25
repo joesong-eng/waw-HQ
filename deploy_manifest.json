@@ -12,6 +12,9 @@
       "remote_path": "/www/wwwroot/iot.tg25.win",
       "git_branch": "main",
       "type": "laravel",
+      "required_env_keys": [
+        "APP_KEY"
+      ],
       "service": null,
       "deploy_commands": [
         "git pull origin main",
@@ -38,6 +41,9 @@
       "remote_path": "/www/wwwroot/win.tg25.win",
       "git_branch": "main",
       "type": "laravel",
+      "required_env_keys": [
+        "APP_KEY"
+      ],
       "service": "reverb",
       "deploy_commands": [
         "git pull origin main",
@@ -66,6 +72,9 @@
       "remote_path": "/www/wwwroot/ali.tg25.win",
       "git_branch": "main",
       "type": "laravel",
+      "required_env_keys": [
+        "APP_KEY"
+      ],
       "service": null,
       "deploy_commands": [
         "git pull origin main",
@@ -139,6 +148,9 @@
       "remote_path": "/www/wwwroot/signal.tg25.win",
       "git_branch": "main",
       "type": "laravel",
+      "required_env_keys": [
+        "APP_KEY"
+      ],
       "service": null,
       "deploy_commands": [
         "git pull origin main",
