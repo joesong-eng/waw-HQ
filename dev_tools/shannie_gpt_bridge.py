@@ -12,7 +12,7 @@ app = FastAPI(
     description="專為 ChatGPT Shannie GPT 打造的直寫 .taskflow/shannie/outbox API"
 )
 
-AUTH_TOKEN = "wck_fe3652ec11b752138220a574cfdf8bf496b48e2faf415da5887344e9dc19e507"
+AUTH_TOKEN = os.environ.get("SHANNIE_BRIDGE_TOKEN", "")
 OUTBOX_DIR = "/Users/ilawusong/Documents/WaW/.taskflow/shannie/outbox"
 
 class MessagePayload(BaseModel):
